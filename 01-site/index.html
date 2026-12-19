@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashutosh Sharma 3D portfolio</title>
+<meta name="claude:search" content="An immersive dark 3D portfolio for an AI product and brand designer. A golden particle cloud morphs into a neural sphere, a laptop, a four-point star, a shield and a paper plane as you scroll, while a hanging ID badge can be dragged and swung. Seven case studies open as detailed panels with small interactive prototypes. Similar to award-style WebGL particle websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@500;600&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07070A;--tile:#141419;--ink:#F4F3EE;--soft:#B4B3BE;--line:rgba(255,255,255,.12);--gold:#E9B45E;--amber:#F5B971;--lilac:#B9A6F2;--lime:#C8E86B;--rose:#F2A6B9;--sky:#8EC9F2;--c:var(--gold)}
+*{box-sizing:border-box;min-width:0}
+html{font-size:clamp(16px,calc(10px + .42vw),28px);-webkit-text-size-adjust:100%}
+body{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:"kern","liga"}
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty;hanging-punctuation:first}
+.disp{font-feature-settings:"kern";letter-spacing:.004em}
+:root{--fs-xs:.8125rem;--fs-s:.9375rem;--fs-m:1.0625rem;--fs-l:clamp(1.25rem,1.05rem + .7vw,1.75rem);--measure:62ch}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:400;line-height:.95}
+.disp{font-family:Anton,"Oswald",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+a{color:inherit}.mono{font-family:"IBM Plex Mono",monospace;font-size:0.8125rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:0.5rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:3rem;padding:0 1.375rem;border-radius:62.4375rem;font:600 1rem Outfit,sans-serif;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;transition:transform .25s,background .25s}
+.btn.p{background:var(--gold);color:#0B0B0F;border-color:transparent}
+.band{position:relative;z-index:2;padding-inline:max(5vw,1rem)}
+.wrap{max-width:77.5rem;margin:0 auto}
+@media(min-width:2200px){.wrap{max-width:84rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+.hc{--soft:#EDECF3}.hc .glass{background:#000!important;border:2px solid var(--ink)!important;backdrop-filter:none!important}
+.bigtxt p,.bigtxt li{font-size:1.15em}
+</style>
+</head>
+<body>
+
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 80% at 70% 40%,transparent 40%,rgba(7,7,10,.65) 100%)}
+.skip{position:fixed;left:1rem;top:1rem;z-index:60;transform:translateY(-200%)}.skip:focus{transform:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:1.25rem;padding:0.875rem max(5vw,1rem);background:linear-gradient(rgba(7,7,10,.85),rgba(7,7,10,0))}
+nav .logo{font:600 1.0625rem Outfit,sans-serif;text-decoration:none;margin-right:auto}
+nav .lk{display:flex;gap:0.25rem}nav .lk a{padding:0.625rem 0.75rem;border-radius:62.4375rem;text-decoration:none;color:var(--soft);font-size:0.9375rem}nav .lk a:hover{color:var(--ink);background:var(--line)}
+@media(max-width:820px){nav .lk{display:none}}
+nav{transition:background .3s,border-color .3s;border-bottom:1px solid transparent}nav.sc{background:rgba(7,7,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.rail{position:fixed;right:max(2vw,0.875rem);top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:0.5rem}
+.rail a{width:0.75rem;height:0.75rem;border-radius:50%;border:1.5px solid var(--soft);display:block;transition:all .3s}
+.rail a.on{background:var(--c);border-color:var(--c);transform:scale(1.3)}
+.rail a span{position:absolute;right:1.375rem;white-space:nowrap;font-size:0.8125rem;color:var(--soft);opacity:0;transition:opacity .2s;pointer-events:none}.rail a:hover span,.rail a:focus span{opacity:1}
+@media(max-width:820px){.rail{display:none}}
+</style>
+<canvas id="gl" aria-hidden="true"></canvas><div class="vig" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<a class="btn p skip" href="#work">Skip to content</a>
+<nav aria-label="Main"><a class="logo" href="#top">Ashutosh Sharma</a><div class="lk"><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="#about">About</a><a href="#contact">Contact</a></div><a class="btn p sm mag" href="#contact" style="min-height:44px">Book a Blueprint</a></nav>
+<div class="rail" aria-label="Sections"><a href="#top" data-s="0"><span>Intent</span></a><a href="#work" data-s="1"><span>Work</span></a><a href="#expertise" data-s="2"><span>Expertise</span></a><a href="#about" data-s="3"><span>Trust</span></a><a href="#contact" data-s="4"><span>Contact</span></a></div>
+
+<style>
+.hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding-top:6rem;padding-bottom:0;overflow:hidden}
+.hero .wrap{width:100%;align-self:center;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:.625rem;color:var(--soft);font-size:var(--fs-s);margin-bottom:1.5rem;padding:.5rem .9rem;border:1px solid var(--line);border-radius:999px;background:rgba(16,16,22,.55);backdrop-filter:blur(10px)}
+.eyebrow b{width:.5rem;height:.5rem;border-radius:50%;background:var(--lime);box-shadow:0 0 0 .25rem rgba(200,232,107,.22);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 .6rem rgba(200,232,107,0)}}
+.hero h1{font-size:clamp(3.6rem,10.2vw,12.5rem);line-height:.86;max-width:11ch;letter-spacing:-.004em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln>span{display:inline-block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.09s}.hero h1 .ln:nth-child(3)>span{animation-delay:.18s}
+@keyframes rise{from{transform:translateY(105%)}}
+.rot{display:inline-grid;color:var(--gold);vertical-align:bottom;justify-items:start}
+.rot i{grid-area:1/1;font-style:normal;opacity:0;transform:translateY(.5em);animation:word 12s infinite both}
+.rot i:nth-child(1){animation-delay:0s}.rot i:nth-child(2){animation-delay:3s}.rot i:nth-child(3){animation-delay:6s}.rot i:nth-child(4){animation-delay:9s}
+@keyframes word{0%{opacity:0;transform:translateY(.5em)}4%,21%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-.5em)}}
+@media (prefers-reduced-motion:reduce){.rot i{opacity:0;transform:none}.rot i:first-child{opacity:1}}
+.still .rot i{opacity:0!important;transform:none!important}.still .rot i:first-child{opacity:1!important}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:3rem;align-items:end;margin-top:2rem}
+.hero .lead{max-width:32ch;font:500 var(--fs-l)/1.3 Outfit,sans-serif;margin:0 0 .75rem}
+.hero .sub{max-width:52ch;color:var(--soft);margin:0 0 1.75rem;font-size:var(--fs-m)}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap}
+.tick{justify-self:end;width:min(100%,22rem);padding:1rem 1.1rem;display:grid;gap:.6rem;font-size:var(--fs-s)}
+.tick .th{display:flex;justify-content:space-between;align-items:center;gap:.5rem;color:var(--soft)}
+.tick .st{font:600 1.05rem Outfit,sans-serif;display:flex;align-items:center;gap:.5rem}
+.tick .st i{width:.55rem;height:.55rem;border-radius:50%;background:var(--c);box-shadow:0 0 0 .3rem color-mix(in srgb,var(--c) 25%,transparent);flex:none}
+.tick .bar{height:.3rem;border-radius:1rem;background:var(--line);overflow:hidden}.tick .bar b{display:block;height:100%;width:0;background:var(--gold);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.tick .steps{display:flex;gap:.35rem;flex-wrap:wrap}.tick .steps span{font-size:.75rem;padding:.2rem .5rem;border-radius:1rem;border:1px solid var(--line);color:var(--soft)}.tick .steps span.on{background:var(--gold);color:#0B0B0F;border-color:transparent}
+.stats{display:flex;gap:2.25rem;flex-wrap:wrap;margin-top:2.75rem;color:var(--soft);font-size:var(--fs-s)}.stats b{display:block;color:var(--ink);font:600 1.25rem Outfit,sans-serif}
+.cue{position:absolute;left:0;bottom:-4.5rem;display:flex;align-items:center;gap:.75rem;color:var(--soft);font-size:.8125rem}
+.cue i{width:3.5rem;height:1px;background:linear-gradient(90deg,var(--gold),transparent);transform-origin:left;animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleX(.2)}50%{transform:scaleX(1)}100%{transform:scaleX(.2)}}
+.mq{position:relative;z-index:2;margin-top:6rem;border-block:1px solid var(--line);background:rgba(7,7,10,.6);backdrop-filter:blur(6px);overflow:hidden;white-space:nowrap}
+.mq div{display:inline-flex;gap:2.5rem;padding:1.1rem 0;animation:mq 46s linear infinite;font:400 clamp(1.25rem,1rem + 1vw,2.25rem)/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#D9D7E0}
+.mq span::after{content:"✦";color:var(--gold);margin-left:2.5rem}
+.mq:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:1100px){.hgrid{grid-template-columns:minmax(0,1fr)}.tick{justify-self:start}}
+@media(max-width:600px){.hero{padding-top:5rem}.hero h1{font-size:clamp(3.1rem,15.5vw,5rem);line-height:.9}.stats{gap:1.25rem 1.75rem}.cue{display:none}.tick{display:none}.mq{margin-top:3.5rem}}
+</style>
+<header class="band hero" id="top" data-step="0">
+  <div class="wrap">
+    <p class="eyebrow"><b></b>Booking Q1 2027 · 2 build slots open</p>
+    <h1 class="disp" aria-label="Design trust into AI"><span class="ln" aria-hidden="true"><span>Design</span></span><span class="ln" aria-hidden="true"><span><span class="rot"><i>trust</i><i>control</i><i>clarity</i><i>taste</i></span></span></span><span class="ln" aria-hidden="true"><span>into AI</span></span></h1>
+    <div class="hgrid">
+      <div>
+        <p class="lead">I'm Ashutosh — a senior AI product &amp; brand designer. I design the trust layer for AI agents and ship it in React.</p>
+        <p class="sub">Agent workflows, AI design review, brand systems for AI products and evals dashboards — designed in Figma, animated, and accessible to WCAG 2.2 AA.</p>
+        <div class="cta"><a class="btn p mag" href="#contact">Book a Blueprint call</a><a class="btn mag" href="#work">See the work</a></div>
+      </div>
+      <div class="tick glass" aria-hidden="true">
+        <div class="th"><span class="mono">agent_run #0427</span><span class="mono" id="tk-t">00:00</span></div>
+        <div class="st" id="tk-s"><i></i>Intent · reading your request</div>
+        <div class="bar"><b id="tk-b"></b></div>
+        <div class="steps" id="tk-p"><span>Intent</span><span>Plan</span><span>Rule</span><span>You</span><span>Done</span></div>
+      </div>
+    </div>
+    <div class="stats"><span><b>7</b>concept studies</span><span><b>Figma → React</b>design + build</span><span><b>WCAG 2.2 AA</b>by default</span><span><b>India</b>working worldwide</span></div>
+    <p class="cue" aria-hidden="true"><i></i>Scroll — the particles follow the story</p>
+  </div>
+  <div class="mq" aria-hidden="true"><div><span>Agent UX</span><span>AI design review</span><span>Brand for AI</span><span>Evals &amp; observability</span><span>MCP Apps</span><span>Figma → React</span><span>WCAG 2.2 AA</span><span>Agent UX</span><span>AI design review</span><span>Brand for AI</span><span>Evals &amp; observability</span><span>MCP Apps</span><span>Figma → React</span><span>WCAG 2.2 AA</span></div></div>
+</header>
+
+<style>
+.sec{padding-block:clamp(5rem,12vw,10rem)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:1.25rem;flex-wrap:wrap;margin-bottom:2.25rem}
+.sh h2{font-size:clamp(3.25rem,8vw,7.5rem)}
+.sh p{max-width:40ch;color:var(--soft);margin:0}
+.glass{background:rgba(16,16,22,.72);border:1px solid var(--line);border-radius:1.5rem;backdrop-filter:blur(0.875rem);-webkit-backdrop-filter:blur(0.875rem)}
+.list{display:grid;gap:0.75rem}
+.item{display:grid;grid-template-columns:15rem minmax(0,1fr) auto;gap:1.5rem;align-items:center;padding:0.875rem 1.375rem 0.875rem 0.875rem;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.item:hover,.item:focus-visible{transform:translateX(0.5rem);border-color:color-mix(in srgb,var(--k) 70%,transparent)}
+.item img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:0.875rem;display:block;transition:transform .5s}
+.item:hover img{transform:scale(1.04) rotate(-1deg)}
+.item h3{font-size:clamp(1.875rem,3.4vw,2.75rem)}.item p{margin:0.375rem 0 0;color:var(--soft)}
+.item .meta{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.625rem}.item .meta span{font-size:0.8125rem;padding:0.25rem 0.625rem;border-radius:62.4375rem;border:1px solid var(--line);color:var(--soft)}
+.item .meta span:first-child{background:color-mix(in srgb,var(--k) 22%,transparent);color:var(--ink);border-color:transparent}
+.item .go{font:600 0.9375rem Outfit,sans-serif;color:var(--k);white-space:nowrap}
+@media(max-width:820px){.item{grid-template-columns:minmax(0,1fr);gap:0.875rem;padding:0.75rem}.item .go{display:none}}
+.note{color:var(--soft);font-size:0.875rem;margin-top:1.125rem}
+</style>
+<section class="band sec" id="work" data-step="1" aria-labelledby="wh">
+  <div class="wrap">
+    <div class="sh"><h2 class="disp" id="wh">Latest<br>projects</h2><p>Seven concept studies on the work AI teams pay for now: trust layers, evals, AI design review, conversation, design systems and brand. Each opens with a prototype you can try.</p></div>
+    <div class="list" id="list"></div>
+    <p class="note">These are concept studies, not client work. Outcome numbers are modeled and labelled that way.</p>
+  </div>
+</section>
+
+<style>
+.exp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.875rem}
+@media(max-width:1000px){.exp{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.exp{grid-template-columns:minmax(0,1fr)}}
+.ex{padding:1.5rem}.ex h3{font:600 1.375rem Outfit,sans-serif;margin-bottom:0.875rem;display:flex;align-items:center;gap:0.625rem}
+.ex h3 i{width:0.625rem;height:0.625rem;border-radius:50%;background:var(--k)}
+.ex ul{list-style:none;margin:0;padding:0;display:grid;gap:0.5rem;color:var(--soft)}
+.ex li::before{content:"→ ";color:var(--k)}
+.tools{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.375rem}.tools span{padding:0.5rem 0.875rem;border-radius:62.4375rem;border:1px solid var(--line);font-size:0.9375rem;color:var(--soft)}
+</style>
+<section class="band sec" id="expertise" data-step="2" aria-labelledby="eh">
+  <div class="wrap">
+    <div class="sh"><h2 class="disp" id="eh">Expertise<br><span style="color:var(--gold)">area</span></h2><p>Product thinking, brand craft and real code in one person — so the idea, the identity and the shipped UI stay the same thing.</p></div>
+    <div class="exp">
+      <div class="ex glass" style="--k:var(--amber)"><h3><i></i>AI product</h3><ul><li>Agent workflows &amp; HITL</li><li>Copilots &amp; RAG UI</li><li>Evals &amp; observability</li><li>MCP Apps</li></ul></div>
+      <div class="ex glass" style="--k:var(--rose)"><h3><i></i>Brand</h3><ul><li>Identity for AI products</li><li>Motion brand systems</li><li>AI voice &amp; tone</li><li>Launch &amp; social kits</li></ul></div>
+      <div class="ex glass" style="--k:var(--lilac)"><h3><i></i>Build</h3><ul><li>Figma → production React</li><li>Design systems &amp; tokens</li><li>Framer sites</li><li>3D &amp; WebGL motion</li></ul></div>
+      <div class="ex glass" style="--k:var(--lime)"><h3><i></i>Quality</h3><ul><li>WCAG 2.2 AA &amp; ADA</li><li>AI design review rubric</li><li>Usability testing</li><li>Handoff &amp; a11y reports</li></ul></div>
+    </div>
+    <div class="tools" aria-label="Tools"><span>Figma</span><span>Figma Make</span><span>Framer</span><span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Three.js</span><span>GSAP</span></div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2.5rem;align-items:center}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+.badgebox{position:relative;height:35rem;touch-action:none;user-select:none}
+.strap{position:absolute;left:50%;top:-40px;width:3px;margin-left:-1.5px;height:0;transform-origin:50% 0}
+.hang{position:absolute;left:50%;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
+.strapline{position:absolute;left:-14px;top:-200px;width:1.75rem;height:15.625rem;background:repeating-linear-gradient(180deg,#1f1f27 0 0.625rem,#2a2a34 0.625rem 1.25rem);border-radius:0.25rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.strapline::after{content:"ASHUTOSH · AI · BRAND ·";position:absolute;inset:0;writing-mode:vertical-rl;font:600 0.6875rem "IBM Plex Mono",monospace;letter-spacing:.2em;color:rgba(233,180,94,.7);display:grid;place-items:center}
+.clip{position:absolute;left:-22px;top:2.625rem;width:2.75rem;height:1.625rem;border-radius:0.5rem;background:linear-gradient(#5a5a66,#2b2b33);box-shadow:0 2px 0 rgba(255,255,255,.15) inset}
+.badge{position:absolute;left:-130px;top:3.75rem;width:16.25rem;height:23.125rem;border-radius:1.5rem;padding:1.125rem;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#1E1E27,#101016);border:1px solid rgba(255,255,255,.18);box-shadow:0 2.5rem 5rem -30px rgba(0,0,0,.9);cursor:grab;transform:rotateY(var(--ry,0deg));transform-style:preserve-3d}
+.badge:active{cursor:grabbing}
+.badge::after{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(from var(--ang,140deg),rgba(233,180,94,.35),rgba(242,166,185,.3),rgba(185,166,242,.3),rgba(142,201,242,.3),rgba(233,180,94,.35));mix-blend-mode:overlay;pointer-events:none}
+.badge .hole{width:2.875rem;height:0.5rem;border-radius:0.375rem;background:#07070A;margin:0 auto;box-shadow:inset 0 1px 2px #000}
+.badge .av{aspect-ratio:1;border-radius:1rem;display:grid;place-items:center;background:radial-gradient(70% 70% at 30% 25%,#F5B971,transparent 60%),radial-gradient(70% 70% at 80% 80%,#B9A6F2,transparent 60%),#2A2433;font:400 4.875rem Anton,sans-serif;color:#0B0B0F}
+.badge b{font:600 1.25rem Outfit,sans-serif;display:block}.badge small{color:var(--soft)}
+.badge .row{display:flex;justify-content:space-between;align-items:center}
+.dot{width:0.5625rem;height:0.5625rem;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0.25rem rgba(200,232,107,.2)}
+.hint{position:absolute;bottom:0.375rem;left:0;right:0;text-align:center;color:var(--soft);font-size:0.875rem}
+.abt h2{font-size:clamp(3.25rem,7vw,6.5rem)}
+.abt p{color:#D4D3DC;max-width:52ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem;margin-top:1.375rem}
+.facts div{padding:1rem}.facts b{display:block;font:600 1.375rem Outfit,sans-serif}.facts span{color:var(--soft);font-size:0.9375rem}
+@media(max-width:900px){.badgebox{height:33.75rem}.badge{width:13.75rem;height:19.75rem;left:-110px}.hint{bottom:0}}
+</style>
+<section class="band sec" id="about" data-step="3" aria-labelledby="ah">
+  <div class="wrap about">
+    <div class="badgebox" id="bb" aria-label="ID badge — drag to swing">
+      <div class="hang" id="hang"><div class="strapline"></div><div class="clip"></div>
+        <div class="badge" id="badge"><div class="hole"></div><div class="av" aria-hidden="true">AS</div><div><b>Ashutosh Sharma</b><small>AI product &amp; brand designer</small></div><div class="row"><span class="mono" style="color:var(--soft);font-size:12px">ID · INDIA · UTC+5:30</span><span class="dot" title="Available"></span></div></div>
+      </div>
+      <p class="hint" aria-hidden="true">Drag the badge</p>
+    </div>
+    <div class="abt">
+      <h2 class="disp" id="ah">Trust is<br><span style="color:var(--gold)">a design</span><br>material</h2>
+      <p>I design AI products people are willing to turn on: agents that preview before they act, explain why, and can be stopped or undone. Then I ship them as accessible React.</p>
+      <div class="facts"><div class="glass"><b id="clk">--:--</b><span>India time · US/EU overlap daily</span></div><div class="glass"><b>24 h</b><span>reply to every brief</span></div><div class="glass"><b>$2,200</b><span>2-week AI UX Blueprint, credited to a build</span></div><div class="glass"><b>AA</b><span>WCAG 2.2 on every page I ship</span></div></div>
+      <div style="margin-top:22px" class="cta"><button class="btn" id="allp">All prices →</button><button class="btn" id="a11yb" aria-haspopup="dialog">Accessibility settings</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ct h2{font-size:clamp(2.75rem,9vw,8.75rem);overflow-wrap:anywhere}
+.ct .big{font:400 clamp(2.25rem,6.4vw,6rem)/1 Anton,sans-serif;text-decoration:none;display:inline-block;margin:1.125rem 0 1.625rem;overflow-wrap:anywhere;background:linear-gradient(90deg,var(--ink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ct .big:hover{text-decoration:underline;text-decoration-color:var(--gold)}
+.foot{display:flex;justify-content:space-between;gap:1.25rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1.5rem;margin-top:3.75rem;color:var(--soft);font-size:0.9375rem}
+.foot div{display:grid;gap:0.25rem}.foot b{color:var(--ink);font:600 0.9375rem Outfit,sans-serif}
+</style>
+<section class="band sec ct" id="contact" data-step="4" aria-labelledby="ch">
+  <div class="wrap">
+    <p class="eyebrow"><b></b>Reply within 24 hours, India time</p>
+    <h2 class="disp" id="ch">Let's make your<br>agent <span style="color:var(--gold)">trustworthy</span></h2>
+    <a class="big" href="mailto:hello@ashutoshsharma.design">hello@ashutoshsharma.design</a>
+    <div class="cta"><a class="btn p mag" href="mailto:hello@ashutoshsharma.design">Email me</a><button class="btn" id="copy">Copy email</button><a class="btn" href="https://github.com/ashutoshtech33-sys">GitHub</a></div>
+    <p id="cm" role="status" style="color:var(--soft);font-size:14px;min-height:1.4em"></p>
+    <div class="foot"><div><b>Services</b><span>AI UX Blueprint · Agent trust layers · AI design review · Brand for AI</span></div><div><b>Based</b><span>India · working worldwide</span></div><div><b>Note</b><span>Concept studies are labelled; metrics are modeled until measured</span></div></div>
+    <p class="note">© 2026 Ashutosh Sharma · Photo coming soon</p>
+  </div>
+</section>
+<style>
+dialog{width:min(57.5rem,94vw);max-height:90vh;padding:0;border:1px solid var(--line);border-radius:1.75rem;background:#101016;color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(5,5,8,.7);backdrop-filter:blur(0.375rem)}
+dialog[open]{animation:dl .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes dl{from{opacity:0;transform:perspective(75rem) rotateX(12deg) translateY(1.875rem) scale(.97)}}
+.dc img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.db{padding:1.5rem 1.75rem 1.75rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem}
+@media(max-width:700px){.db{grid-template-columns:minmax(0,1fr)}}
+.db h3{font-size:1.1875rem;margin:0 0 0.375rem}.db p,.db li{color:#D4D3DC}.db ol{padding-left:1.25rem;margin:0;display:grid;gap:0.5rem}
+.x{position:sticky;top:0.75rem;float:right;margin:0.75rem 0.75rem -60px 0;width:3rem;height:3rem;border-radius:50%;border:1px solid var(--line);background:rgba(16,16,22,.85);color:var(--ink);font-size:1.375rem;cursor:pointer;z-index:2}
+.pt{width:100%;border-collapse:collapse}.pt td{padding:0.75rem 0;border-bottom:1px solid var(--line)}.pt td:last-child{text-align:right;font:600 1rem Outfit;color:var(--lime);white-space:nowrap;padding-left:0.75rem}
+</style>
+<style>
+.btn.sm{min-height:2.75rem;padding:0 1rem;font-size:0.9375rem}
+.btn[aria-pressed=true]{background:var(--ink);color:#0B0B0F}
+.btn:disabled{opacity:.5;cursor:default}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.chip{display:inline-flex;align-items:center;gap:0.25rem;padding:3px 0.625rem;border-radius:62.4375rem;font:600 0.8125rem Outfit,sans-serif;border:1px solid var(--line);color:var(--soft);vertical-align:middle}
+.chip.rose{background:var(--rose);color:#0B0B0F;border:0}.chip.lime{background:var(--lime);color:#0B0B0F;border:0}.chip.amber{background:var(--amber);color:#0B0B0F;border:0}.chip.red{background:#FF8A8A;color:#0B0B0F;border:0}
+.proto{border-radius:1.25rem;background:#0E0E13;border:1px solid var(--line);padding:1rem}
+.pc{border-radius:1rem;background:#17171E;border:1px solid var(--line);padding:1rem;display:grid;gap:0.625rem}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:0.625rem;flex-wrap:wrap}
+.pl{margin:0;font-size:1rem}.plan,.run{margin:0;padding-left:0;list-style:none;display:grid;gap:0.375rem;color:var(--soft);counter-reset:n}
+.plan li{counter-increment:n}.plan li::before{content:counter(n) ". ";color:var(--ink)}
+.run li i{display:inline-block;width:1.375rem;font-style:normal}.run li.ok{color:var(--ink)}.run li.ok i{color:var(--lime)}
+.warn{color:var(--amber);margin:0}.btns{display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center}
+.edit label{display:flex;gap:0.625rem;align-items:center;color:var(--soft)}.edit input{width:6.875rem;min-height:2.75rem;padding:0 0.75rem;border-radius:0.75rem;border:1px solid var(--line);background:#0B0B0F;color:var(--ink);font:1rem "Source Sans 3"}
+.toast{padding:0.625rem 0.875rem;border-radius:0.75rem;background:color-mix(in srgb,var(--lime) 14%,transparent);border:1px solid color-mix(in srgb,var(--lime) 35%,transparent)}
+.lnk{background:none;border:0;color:var(--ink);text-decoration:underline;font:inherit;cursor:pointer;padding:0.375rem 2px;min-height:2rem}
+.audit{margin:0;padding-left:1.125rem;color:var(--soft);font-size:0.875rem}.note{margin:0;color:var(--soft);font-size:0.8125rem}
+.score{margin-left:auto;font:600 1rem Outfit}.score b{font-size:1.5rem;color:var(--amber)}
+.rub{display:grid;gap:0.375rem}.rr{display:flex;justify-content:space-between;align-items:center;gap:0.625rem;flex-wrap:wrap}.rr>span{font-size:0.9375rem}
+.rr div{display:flex;gap:0.25rem}.sc{width:2.25rem;height:2.25rem;border-radius:0.625rem;border:1px solid var(--line);background:transparent;color:var(--soft);font:600 0.875rem Outfit;cursor:pointer}.sc.on{background:var(--amber);color:#0B0B0F;border-color:transparent}
+.iss{margin-top:0.625rem;display:grid;gap:0.375rem}.iss p{margin:0;font-size:0.9375rem}
+.tabs{display:flex;gap:0.375rem;margin-bottom:0.625rem;flex-wrap:wrap}.tab{min-height:2.75rem;padding:0 0.875rem;border-radius:0.75rem;border:1px solid var(--line);background:transparent;color:var(--soft);font:600 0.875rem Outfit;cursor:pointer}.tab.on{background:var(--lilac);color:#0B0B0F;border-color:transparent}
+.row2{display:flex;gap:0.625rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tree{list-style:none;margin:0;padding:0;display:grid;gap:0.25rem}.tree li{display:flex;gap:0.625rem;align-items:center;padding:0.375rem 0.625rem;border-radius:0.625rem}.tree li i{font-style:normal;color:var(--lime)}.tree li span{margin-left:auto;color:var(--soft)}
+.tree li.bad{background:rgba(255,138,138,.12);outline:1px solid rgba(255,138,138,.5)}.tree li.bad i{color:#FF8A8A}
+.coach{display:grid;gap:0.75rem}.chat{display:grid;gap:0.5rem}.bc,.bu{margin:0;padding:0.625rem 0.875rem;border-radius:1rem;max-width:85%}.bc{background:#1E1E27}.bu{background:color-mix(in srgb,var(--lime) 22%,transparent);justify-self:end}
+.mem{display:grid;gap:0.25rem;padding:0.75rem;border-radius:0.875rem;border:1px dashed var(--line)}.hand{border-color:color-mix(in srgb,var(--sky) 50%,transparent)}
+.sw{width:0.875rem;height:0.875rem;border-radius:0.25rem;display:inline-block}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0.75rem;margin-top:0.75rem}@media(max-width:700px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+.prev{border-radius:1rem;padding:1rem;display:grid;gap:0.625rem;align-content:start;justify-items:start;border:1px solid var(--line)}
+.code{margin:0;padding:0.875rem;border-radius:0.875rem;background:#0B0B0F;border:1px solid var(--line);font:0.8125rem/1.5 "IBM Plex Mono",monospace;color:#D4D3DC;overflow-x:auto}
+.host{margin-top:0.625rem;border-radius:1rem;padding:0.875rem;background:#1A1A20;display:grid;gap:0.625rem}.host.lt{background:#F4F3EE;color:#0B0B0F}.host.lt .note{color:#4A4954}.host.lt .bu{background:#E3E7D2}
+.ic{border-radius:0.875rem;border:1.5px solid var(--sky);padding:0.75rem;display:grid;gap:0.5rem}.host.lt .ic{border-color:#1D6FA8}
+.opts{display:grid;gap:0.375rem}.opt{display:flex;justify-content:space-between;gap:0.625rem;padding:0.625rem 0.75rem;border-radius:0.625rem;border:1px solid var(--line);cursor:pointer;min-height:2.75rem;align-items:center}.opt.on{background:color-mix(in srgb,var(--sky) 25%,transparent);border-color:var(--sky)}.host.lt .opt.on{background:#D6E7F3;border-color:#1D6FA8}
+.star{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:1.125rem;align-items:center}@media(max-width:600px){.star{grid-template-columns:minmax(0,1fr)}}
+.star svg{width:10rem;height:10rem;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s}.star .core{fill:#0B0B0F;transition:fill .5s}
+.star.think svg{animation:spin 6s linear infinite;opacity:.75}.star.act svg{transform:scale(1.15);filter:drop-shadow(0 0 1.5rem rgba(245,185,113,.7))}.star.done .core{fill:#C8E86B}
+@keyframes spin{to{transform:rotate(360deg)}}
+.voice{font:500 1.25rem/1.3 Outfit,sans-serif;margin:0.75rem 0 0.375rem}
+dialog.study{width:min(70rem,96vw)}
+.shero{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}
+.sv{display:grid;grid-template-columns:10.625rem minmax(0,1fr);gap:1.75rem;padding:1.75rem}
+@media(max-width:800px){.sv{grid-template-columns:minmax(0,1fr);padding:1.25rem}.srail{display:none!important}}
+.srail{position:sticky;top:1.25rem;align-self:start;display:grid;gap:0.25rem}
+.srail button{text-align:left;min-height:2.5rem;padding:0 0.75rem;border-radius:0.625rem;border:0;background:transparent;color:var(--soft);font:600 0.9375rem Outfit;cursor:pointer}.srail button:hover{background:var(--line);color:var(--ink)}
+.scn h2{font-size:clamp(2.125rem,4.5vw,3.5rem);letter-spacing:-.02em;margin:0.5rem 0}
+.lead{font-size:1.25rem;margin:0 0 1.125rem;max-width:50ch}
+.meta{display:flex;flex-wrap:wrap;gap:0.625rem 1.75rem;padding:0.875rem 0;border-block:1px solid var(--line);color:var(--soft);font-size:0.9375rem}.meta b{display:block;color:var(--ink);font:600 0.8125rem Outfit}
+.scn section{padding-top:1.625rem;scroll-margin-top:1.25rem}.scn h3{font-size:1.3125rem;margin:0 0 0.5rem}.scn section p{color:#D4D3DC;max-width:68ch}
+.decs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.75rem}@media(max-width:800px){.decs{grid-template-columns:minmax(0,1fr)}}
+.dec{padding:1rem;border-radius:1rem;background:#17171E;border:1px solid var(--line)}.dec b{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--k);color:#0B0B0F;font:600 0.9375rem Outfit}.dec p{margin:0.625rem 0 0}
+.big{font:600 clamp(1.625rem,3vw,2.25rem)/1.15 Outfit,sans-serif;color:var(--k)!important}
+.next{margin-top:1.875rem;width:100%;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:1.25rem 1.375rem;border-radius:1.125rem;border:1px solid var(--line);background:#17171E;color:var(--ink);cursor:pointer;font:inherit;text-align:left}.next b{font:600 1.375rem Outfit}
+</style>
+<style>
+.tg{width:100%;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;min-height:3.25rem;padding:0.25rem 0.375rem 0.25rem 1rem;margin-top:0.625rem;border-radius:0.875rem;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.tg i{width:3rem;height:1.75rem;border-radius:62.4375rem;background:rgba(255,255,255,.16);position:relative;flex:none}
+.tg i::after{content:"";position:absolute;top:3px;left:3px;width:1.375rem;height:1.375rem;border-radius:50%;background:var(--ink);transition:transform .3s}
+.tg[aria-pressed=true] i{background:var(--gold)}.tg[aria-pressed=true] i::after{transform:translateX(1.25rem);background:#0B0B0F}
+.scn h2{font-family:Anton,sans-serif;text-transform:uppercase;font-weight:400}
+</style>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const P=[
+{id:'design-eval-studio',img:'covers/01-design-eval-studio.jpg',k:'--amber',proto:'eval',t:'Design Eval Studio',o:'A rubric that makes AI-generated UI better every release.',role:'Rubric author · product design',time:'3 weeks · concept',tools:'Figma · Figma AI · WCAG 2.2',
+ ctx:'An AI lab reviews thousands of model-generated screens a week and needs designers who score them the same way.',p:'Reviewers disagree, feedback is vague ("looks off"), and nothing feeds back into the model.',d:['Anchored rubric, not taste: 8 criteria, each with a 1 and a 5 example.','Every comment ships with a pinned fix and a severity.','Accessibility is a scored criterion, not a footnote.'],trust:'Reviewers see the prompt and the model, and every score needs a written reason — no silent scoring.',a:'Contrast and interaction states are scored on every output; the review workspace is fully keyboard driven.',m:'Reviewer agreement 0.48 → 0.81 (modeled)',still:'The rubric has not been calibrated against a real reviewer panel; agreement numbers are modeled.'},
+{id:'agent-command',img:'covers/02-agent-command.jpg',k:'--rose',proto:'agent',t:'Agent Command',o:'Let an agent act on real money, with a human one click away.',role:'Product design + design engineering',time:'4 weeks · concept',tools:'Figma · React · prototype',
+ ctx:'An operations manager at a mid-size distributor lets a procurement agent reorder stock.',p:'Managers cannot see what the agent will do, stop it mid-run or undo mistakes — so nobody turns it on.',d:['Preview before action: plan, data touched and the rule it crosses.','Interrupt, don\'t block: approval only when a rule is crossed mid-run.','Undo beats confirm: an undo window plus a full audit trail.'],trust:'Spend rules, a mid-run interrupt, an undo window and an audit trail of who approved what.',a:'Status changes are announced to screen readers; every state uses colour, icon and words.',m:'Agent adoption 18% → 61% of eligible orders (modeled)',still:'No live ERP integration; prices and suppliers are mock data.'},
+{id:'trace-lens',img:'covers/03-trace-lens.jpg',k:'--lilac',proto:'trace',t:'Trace Lens',o:'Find why an agent failed in three clicks, then turn it into a test.',role:'Product design · data UI',time:'5 weeks · concept',tools:'Figma · AgentOS atoms (credited) · React',
+ ctx:'An AI platform team triages failed agent runs every morning before standup.',p:'Logs are walls of JSON, evals live in notebooks, and cost surprises finance.',d:['Triage first: the failed step glows without a click.','Failures become tests in one click.','Cost is a design surface: budget line and annotated spikes.'],trust:'An eval created from a failure is reviewed by a person before it can block a release.',a:'The trace tree works with arrow keys and screen readers; status colours pass AA with icons.',m:'Triage ~10 min → ~2 min (modeled)',still:'Trace data is synthetic; triage time is modeled.'},
+{id:'coach-ai',img:'covers/04-coach-ai.jpg',k:'--lime',proto:'coach',t:'Coach AI',o:'A coach that remembers your goal and knows when to hand off.',role:'Conversation design · mobile',time:'3 weeks · concept',tools:'FigJam · Figma · prototype',
+ ctx:'A wellbeing app wants a coach for daily focus and sleep habits.',p:'Coaching bots feel like generic chat: no memory, no structure, and no safe exit when things get serious.',d:['Structure inside chat: plan cards and quick replies.','Memory you can see, edit and delete.','Knowing when to stop: a calm hand-off to people.'],trust:'On sensitive topics the coach stops advising and offers human support.',a:'Works at 200% text size, logical reading order per chat turn, 44pt targets.',m:'7-day retention 22% → 41% (modeled)',still:'Not tested with real users; retention is modeled.'},
+{id:'lumen-ai-design-system',img:'covers/05-lumen-ai-design-system.jpg',k:'--sky',proto:'lumen',t:'Lumen AI Design System',o:'Tokens, components and AI patterns that ship to React.',role:'Design systems · engineering',time:'4 weeks · concept',tools:'Figma variables · Code Connect naming · Tailwind',
+ ctx:'Four product squads build AI features on one platform.',p:'Each squad rebuilds chat bubbles, citations and approval bars; dark mode breaks contrast.',d:['AI patterns are first-class components.','Modes, not duplicates: one variable set for dark and light.','Handoff is token names, not redlines.'],trust:'An "AI generated" disclosure label is a required part of every generated-content component.',a:'A contrast matrix proves every text/background pair; one focus-ring spec everywhere.',m:'New AI screen: 3 days → 1 day (modeled)',still:'Tokens are not yet consumed by a production codebase.'},
+{id:'inline-apps',img:'covers/06-inline-apps.jpg',k:'--sky',proto:'inline',t:'Inline Apps',o:'Your product inside AI assistants — on-brand and accessible.',role:'Product design · Figma Make',time:'3 weeks · concept',tools:'Figma · Figma Make · GliaKit AI atoms (credited)',
+ ctx:'A travel SaaS wants people to book from inside AI assistants.',p:'Free-form generated UI breaks brand and accessibility; static UI cannot adapt.',d:['Constrained, not free-form: the model picks from a small kit.','Host-adaptive tokens for dark and light hosts.','Money leaves the chat: payment confirms in the product.'],trust:'Payment never happens inside the chat; the product confirms it.',a:'Arrow-key selection inside the card, visible focus in a sandboxed frame, AI disclosure label.',m:'In-chat booking completion 34% (modeled)',still:'Not running inside a real assistant host; completion is modeled.'},
+{id:'northstar',img:'covers/07-northstar.jpg',k:'--amber',proto:'star',t:'Northstar',o:'A brand identity for an AI agent platform — a mark that opens when the agent acts.',role:'Brand identity · motion',time:'4 weeks · concept',tools:'Figma · Framer motion · brand guidelines',
+ ctx:'A young agent platform needs a brand that feels trustworthy, not magical.',p:'AI brands look alike — purple gradients, sparkles, vague promises — and users can\'t tell what the agent is doing.',d:['A mark with states: the star opens only when the agent acts.','Voice rule: say what you will do, then do it.','Brand colours double as UI status colours.'],trust:'The logo never shows "acting" unless the agent is actually acting — brand motion is honest status.',a:'Brand colours pass AA as UI states; every motion has a still version.',m:'Brand recall in a 5-second test 31% → 58% (modeled)',still:'No real launch; recall numbers are modeled.'}];
+const PRICES=[['AI design review & evaluation','from $60/hr'],['Product design · AI SaaS','from $45/hr'],['Brand & design systems for AI products','from $45/hr'],['Starter AI UX audit · 3–4 days','$900'],['AI UX Blueprint · 2 weeks · credited to a build','$2,200'],['Builds · scoped after the Blueprint','typical $8k–16k'],['Design partner','from $4,000/mo']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root=document.documentElement,dlg=document.getElementById('dlg');
+let still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let kick=()=>{};
+const clearT=el=>{(el._t||[]).forEach(clearTimeout);(el._i||[]).forEach(clearInterval);el._t=[];el._i=[]};
+const later=(el,fn,ms)=>{el._t=el._t||[];el._t.push(setTimeout(fn,ms))};
+
+/* ---------- concept prototypes ---------- */
+const PROTO={
+agent(el,compact){
+ let s='preview',units=240,price=4.1,undo=0;const audit=[];
+ const tot=()=>Math.round(units*price);
+ const say=t=>{const l=el.querySelector('.live');if(l)l.textContent=t};
+ const R=()=>{clearT(el);let h='';
+  if(s==='preview')h=`<div class="pc"><div class="ph"><strong>The agent wants to</strong><span class="chip rose">⚑ Needs approval</span></div><p class="pl">Reorder <b>${units}</b> units of SKU-1182 from Supplier B at €${price.toFixed(2)}. Total <b>€${tot()}</b>.</p>
+   <ol class="plan"><li>Check stock levels</li><li>Compare 3 suppliers</li><li>Create purchase order</li><li>Email Supplier B</li></ol>
+   <p class="mono warn">€${tot()} is above your €500 auto-approve limit</p>
+   <div class="edit" hidden><label>Units <input type="number" min="1" max="999" value="${units}" id="u-${el.id}"></label></div>
+   <div class="btns"><button class="btn p sm" data-a="approve">Approve</button><button class="btn sm" data-a="edit">Edit plan</button><button class="btn sm" data-a="reject">Reject</button></div></div>`;
+  if(s==='running')h=`<div class="pc"><div class="ph"><strong>Running</strong><button class="btn sm" data-a="stop">Stop</button></div><ol class="run" id="rl-${el.id}">${['Check stock levels','Compare 3 suppliers','Create purchase order','Email Supplier B'].map((x,i)=>`<li data-k="${i}"><i>○</i>${x}</li>`).join('')}</ol><p class="mono">tool: erp.create_po(sku=1182, qty=${units})</p></div>`;
+  if(s==='approval'){const np=4.35,nt=Math.round(units*np);h=`<div class="pc"><div class="ph"><strong>Paused for you</strong><span class="chip rose">⚑ Rule crossed</span></div><p class="pl">Supplier B changed the price to €4.35. Continue at <b>€${nt}</b>?</p><p class="mono">reason: price changed mid-run · confidence 90% · source: supplier quote #A-77</p><div class="btns"><button class="btn p sm" data-a="cont">Continue at €${nt}</button><button class="btn sm" data-a="revert">Stop and revert</button></div></div>`}
+  if(s==='done')h=`<div class="pc"><div class="ph"><strong>✓ Order PO-2281 placed</strong><span class="chip lime">Approved</span></div><div class="toast">Order placed · <button class="lnk" data-a="undo">Undo (<span id="ud-${el.id}">${undo}</span>s)</button></div><ul class="audit">${audit.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><p class="note">Undo window shortened to 10 seconds for this demo; the product design uses 10 minutes.</p></div>`;
+  if(s==='rolled'||s==='rejected')h=`<div class="pc"><div class="ph"><strong>${s==='rolled'?'↺ Order reverted':'✕ Plan rejected'}</strong><span class="chip">${s==='rolled'?'Rolled back':'Stopped'}</span></div><p class="pl">${s==='rolled'?'Purchase order cancelled. Nothing was charged.':'The agent will not act on this plan.'}</p><ul class="audit">${audit.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><div class="btns"><button class="btn sm" data-a="again">Run the demo again</button></div></div>`;
+  el.querySelector('.stage').innerHTML=h;
+  if(s==='running'){const items=[...el.querySelectorAll('.run li')];items.forEach((li,i)=>later(el,()=>{li.classList.add('ok');li.querySelector('i').textContent='✓';if(i===1){later(el,()=>{s='approval';say('Paused: supplier price changed. Your approval is needed.');R()},700)}},600*(i+1)));if(items[0])items[0].querySelector('i').textContent='◐'}
+  if(s==='done'){undo=10;el._i.push(setInterval(()=>{undo--;const u=el.querySelector('#ud-'+el.id);if(u)u.textContent=undo;if(undo<=0){clearT(el);const t=el.querySelector('.toast');if(t)t.textContent='Undo window closed · order is final';audit.push('Undo window closed');}},1000))}
+ };
+ el.innerHTML=`<p class="live sr" aria-live="polite"></p><div class="stage"></div>`;
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='edit'){const ed=el.querySelector('.edit');ed.hidden=!ed.hidden;const inp=ed.querySelector('input');if(!ed.hidden)inp.focus();inp.oninput=()=>{units=Math.max(1,Math.min(999,+inp.value||1));el.querySelector('.pl').innerHTML=`Reorder <b>${units}</b> units of SKU-1182 from Supplier B at €${price.toFixed(2)}. Total <b>€${tot()}</b>.`;el.querySelector('.warn').textContent=tot()>500?`€${tot()} is above your €500 auto-approve limit`:`€${tot()} is within your auto-approve limit`};return}
+  if(a==='approve'){audit.length=0;audit.push(`14:02 · Priya S. approved plan (${units} units, €${tot()})`);s='running';say('Approved. The agent is running.')}
+  if(a==='reject'){audit.length=0;audit.push('14:02 · Priya S. rejected the plan');s='rejected';say('Plan rejected.')}
+  if(a==='stop'){audit.push('14:03 · Stopped mid-run by Priya S.');s='rolled';say('Run stopped and reverted.')}
+  if(a==='cont'){audit.push(`14:03 · Price change accepted (€4.35)`);s='done';say('Order placed. Undo is available for 10 seconds.')}
+  if(a==='revert'){audit.push('14:03 · Stopped at price change, reverted');s='rolled';say('Run stopped and reverted.')}
+  if(a==='undo'){audit.push('14:04 · Undo pressed · PO-2281 cancelled');s='rolled';say('Order undone.')}
+  if(a==='again'){s='preview';units=240;say('Demo reset.')}
+  R();const f=el.querySelector('.stage button');if(f&&a!=='edit')f.focus({preventScroll:true})});
+ R()},
+eval(el){
+ const C=['Hierarchy','Layout & spacing','Typography','Colour & contrast','Consistency','Interaction states','Content clarity','Task success'];
+ const PRE={before:[2,3,2,1,3,2,3,3],after:[4,4,5,5,4,4,4,5]};let v=[...PRE.before];
+ const R=()=>{const avg=(v.reduce((a,b)=>a+b,0)/8).toFixed(1),issues=C.map((c,i)=>[c,v[i]]).filter(x=>x[1]<=2);
+  el.innerHTML=`<div class="btns" style="margin-bottom:12px"><button class="btn sm" data-p="before" aria-pressed="${v.join()===PRE.before.join()}">AI output (before)</button><button class="btn sm" data-p="after" aria-pressed="${v.join()===PRE.after.join()}">Redesign (after)</button><span class="score">Score <b>${avg}</b>/5</span></div>
+  <div class="rub">${C.map((c,i)=>`<div class="rr"><span>${c}</span><div role="group" aria-label="${c} score">${[1,2,3,4,5].map(n=>`<button class="sc${v[i]===n?' on':''}" data-i="${i}" data-n="${n}" aria-pressed="${v[i]===n}" aria-label="${c} ${n}">${n}</button>`).join('')}</div></div>`).join('')}</div>
+  <div class="iss">${issues.length?issues.map(x=>`<p><span class="chip ${x[0].startsWith('Colour')&&x[1]===1?'red':'amber'}">${x[0].startsWith('Colour')&&x[1]===1?'Blocker':'Major'}</span> ${esc(x[0])} scored ${x[1]} — add a fix before shipping.</p>`).join(''):'<p><span class="chip lime">Pass</span> No criteria below 3. Ready for release review.</p>'}</div>`};
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)v=[...PRE[b.dataset.p]];if(b.dataset.i)v[+b.dataset.i]=+b.dataset.n;const k=b.dataset.p?`[data-p="${b.dataset.p}"]`:`[data-i="${b.dataset.i}"][data-n="${b.dataset.n}"]`;R();el.querySelector(k)?.focus()});R()},
+trace(el){
+ let s=0,added=false;
+ const R=()=>{const tabs=['1 · Failure','2 · Trace','3 · Test'];
+  const body=[`<div class="row2"><span class="chip red">✕ Failed</span><span>Run #4821 · "What's the price of SKU-1182?"</span><span class="mono">8.4s · $0.031</span></div><p class="pl">The answer used a cached price from 12 days ago.</p>`,
+  `<ul class="tree">${[['User request','',0],['Planner · LLM','1.2s',0],['Search tool','0.6s',0],['Retriever · 5 docs','0.9s',0],['Pricing tool','4.1s timeout',1],['Answer · LLM','1.6s',0]].map(x=>`<li class="${x[2]?'bad':''}"><i>${x[2]?'✕':'✓'}</i>${x[0]}<span class="mono">${x[1]}</span></li>`).join('')}</ul><p class="pl"><b>Why it failed:</b> the pricing API timed out after 4s, so the agent answered from cache. Confidence 82%.</p>`,
+  `<p class="pl">Turn this failure into a test so it can't ship again.</p><div class="btns"><button class="btn p sm" data-a="add" ${added?'disabled':''}>${added?'Added ✓':'Add to eval set'}</button></div>${added?'<div class="toast">Added to eval set v14 · 53 cases · needs one human review before it gates a release</div>':''}`][s];
+  el.innerHTML=`<div class="tabs" role="tablist">${tabs.map((t,i)=>`<button role="tab" aria-selected="${i===s}" data-s="${i}" class="tab${i===s?' on':''}">${t}</button>`).join('')}</div><div class="pc">${body}</div><div class="btns"><button class="btn sm" data-a="prev" ${s===0?'disabled':''}>← Back</button><button class="btn sm" data-a="next" ${s===2?'disabled':''}>Next →</button></div>`};
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s)s=+b.dataset.s;if(b.dataset.a==='next')s=Math.min(2,s+1);if(b.dataset.a==='prev')s=Math.max(0,s-1);if(b.dataset.a==='add')added=true;R();el.querySelector('.tab.on')?.focus()});R()},
+coach(el){
+ let mem=['Goal: focus at work','Check-in time: 6:30 PM','Prefers short messages'],log=[['c','How did focus time go today?']],hand=false;
+ const R=()=>{el.innerHTML=`<div class="coach"><div class="chat" aria-live="polite">${log.map(m=>`<p class="${m[0]==='c'?'bc':'bu'}">${esc(m[1])}</p>`).join('')}${hand?'<div class="pc hand"><strong>You don\'t have to handle this alone.</strong><p class="pl">I\'m not the right help for this. Talking to a person can help right now.</p><div class="btns"><button class="btn p sm">Talk to a person</button></div><p class="note">Demo only — in the product this shows local, verified support options.</p></div>':''}</div>
+  <div class="btns">${['Great','Rough — too many meetings','I\'m not okay today'].map(q=>`<button class="btn sm" data-q="${esc(q)}">${esc(q)}</button>`).join('')}<button class="btn sm" data-a="reset">Reset</button></div>
+  <div class="mem"><strong>What your coach remembers</strong>${mem.length?mem.map((m,i)=>`<div class="row2"><span>${esc(m)}</span><button class="lnk" data-d="${i}" aria-label="Delete memory: ${esc(m)}">Delete</button></div>`).join(''):'<p class="note">Nothing saved.</p>'}</div></div>`};
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.d){mem.splice(+b.dataset.d,1)}
+  if(b.dataset.a==='reset'){log=[['c','How did focus time go today?']];hand=false;mem=['Goal: focus at work','Check-in time: 6:30 PM','Prefers short messages']}
+  if(b.dataset.q){const q=b.dataset.q;log.push(['u',q]);if(q==='Great')log.push(['c','Nice. Same plan tomorrow: 2 focus blocks before lunch.']);else if(q.startsWith('Rough'))log.push(['c','Got it. Tomorrow: decline one meeting, block 9–11 AM, phone in another room. Want me to add these?']);else{hand=true}}
+  R()});R()},
+lumen(el){
+ const T={amber:'#F5B971',lilac:'#B9A6F2',lime:'#C8E86B',rose:'#F2A6B9',sky:'#8EC9F2'},TL={amber:'#9A560A',lilac:'#5B45B8',lime:'#4E6B00',rose:'#A82A52',sky:'#1D6FA8'};let k='lilac',dark=true;
+ const L=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+ const cr=(a,b)=>{const x=L(a),y=L(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(1)};
+ const R=()=>{const acc=dark?T[k]:TL[k],bg=dark?'#141419':'#FFFFFF',ink=dark?'#0B0B0F':'#FFFFFF',r=cr(acc,ink),r2=cr(acc,bg);
+  el.innerHTML=`<div class="btns" role="group" aria-label="Accent token">${Object.keys(T).map(n=>`<button class="btn sm" aria-pressed="${n===k}" data-k="${n}"><i class="sw" style="background:${T[n]}"></i>${n}</button>`).join('')}<button class="btn sm" data-m="1" aria-pressed="${!dark}">${dark?'Dark mode':'Light mode'}</button></div>
+  <div class="lgrid"><div class="prev" style="background:${bg};color:${dark?'#F4F3EE':'#0B0B0F'}"><span class="chip" style="background:${acc};color:${ink}">⚑ Needs approval</span><button class="btn sm" style="background:${acc};color:${ink};border:0">Approve</button><p style="margin:0;font-size:14px">Button text ${r}:1 · accent on surface ${r2}:1 ${+r>=4.5?'· AA ✓':'· fails AA'}</p></div>
+  <pre class="code" aria-label="Generated handoff code">--accent-${k}: ${acc};   /* ${dark?'dark':'light'} mode */
+
+// tailwind.config
+colors: { accent: { ${k}: "var(--accent-${k})" } }
+
+// React
+&lt;StatusChip tone="${k}" icon="flag"&gt;
+  Needs approval
+&lt;/StatusChip&gt;</pre></div>`};
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)k=b.dataset.k;if(b.dataset.m)dark=!dark;const sel=b.dataset.k?`[data-k="${k}"]`:'[data-m]';R();el.querySelector(sel)?.focus()});R()},
+inline(el){
+ let dark=true,sel=0,conf=false;const F=[['07:10 → 09:05','€142'],['12:40 → 14:30','€168'],['18:15 → 20:05','€191']];
+ const R=()=>{el.innerHTML=`<div class="btns"><button class="btn sm" data-t="1" aria-pressed="${!dark}">Host: ${dark?'dark':'light'}</button></div>
+  <div class="host ${dark?'':'lt'}"><p class="bu">Flights to Berlin under €200, Friday?</p><div class="ic"><strong>Skyline</strong>${conf?`<p class="pl">Selected ${F[sel][0]} · ${F[sel][1]}</p><button class="btn p sm">Confirm in Skyline ↗</button><p class="note">Payment happens in the Skyline app, never inside the chat.</p><button class="lnk" data-b="1">← Change flight</button>`:`<div role="radiogroup" aria-label="Flight options" class="opts">${F.map((f,i)=>`<div role="radio" tabindex="${i===sel?0:-1}" aria-checked="${i===sel}" class="opt${i===sel?' on':''}" data-o="${i}"><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}</div><button class="btn p sm" data-c="1">Select</button>`}<p class="note">Generated with AI · edit search</p></div></div>`};
+ el.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-o],[data-c],[data-b]');if(!t)return;if(t.dataset.t)dark=!dark;if(t.dataset.o)sel=+t.dataset.o;if(t.dataset.c)conf=true;if(t.dataset.b)conf=false;R();(el.querySelector('.opt.on')||el.querySelector('.ic .btn'))?.focus()});
+ el.addEventListener('keydown',e=>{if(!e.target.closest('.opts'))return;if(['ArrowDown','ArrowRight'].includes(e.key))sel=(sel+1)%3;else if(['ArrowUp','ArrowLeft'].includes(e.key))sel=(sel+2)%3;else if(e.key===' '||e.key==='Enter'){conf=true}else return;e.preventDefault();R();(el.querySelector('.opt.on')||el.querySelector('.ic .btn'))?.focus()});R()},
+star(el){
+ let s='think';const V={think:['Thinking','Checking stock and contract prices…'],act:['Acting','Placing the order — you can stop me.'],done:['Done','Done. Undo is available for 10 minutes.']};
+ const R=()=>{el.innerHTML=`<div class="star ${s}"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5B971"/><stop offset="1" stop-color="#F2A6B9"/></linearGradient></defs><path d="M50 4 C54 38 62 46 96 50 C62 54 54 62 50 96 C46 62 38 54 4 50 C38 46 46 38 50 4Z" fill="url(#sg)"/><circle cx="50" cy="50" r="7" class="core"/></svg><div><div class="btns" role="group" aria-label="Agent state">${Object.keys(V).map(k=>`<button class="btn sm" data-s="${k}" aria-pressed="${k===s}">${V[k][0]}</button>`).join('')}</div><p class="voice" aria-live="polite">“${V[s][1]}”</p><p class="note">Voice rule: say what you'll do, then do it.</p></div></div>`};
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;s=b.dataset.s;R();el.querySelector(`[data-s="${s}"]`)?.focus()});R()}
+};
+
+
+/* ---------- study view ---------- */
+const openStudy=i=>{const x=P[i],n=P[(i+1)%P.length];clearT(dlg);
+ dlg.className='study';dlg.style.setProperty('--k',`var(${x.k})`);
+ dlg.innerHTML=`<button class="x" aria-label="Close">×</button><img class="shero" src="${x.img}" alt="${esc(x.t)} cover">
+ <div class="sv"><nav class="srail" aria-label="Chapters">${[['ctx','Context'],['dec','Decisions'],['proto','Prototype'],['trust','Trust'],['out','Outcome']].map(c=>`<button data-go="${c[0]}">${c[1]}</button>`).join('')}</nav>
+ <div class="scn">
+  <p class="mono" style="color:var(--soft);margin:0">Concept study</p><h2 id="dt">${esc(x.t)}</h2><p class="lead">${esc(x.o)}</p>
+  <div class="meta"><span><b>Role</b>${esc(x.role)}</span><span><b>Timeline</b>${esc(x.time)}</span><span><b>Tools</b>${esc(x.tools)}</span></div>
+  <section id="s-ctx"><h3>Context</h3><p>${esc(x.ctx)}</p><h3>The problem</h3><p>${esc(x.p)}</p></section>
+  <section id="s-dec"><h3>Three key decisions</h3><div class="decs">${x.d.map((d,j)=>`<div class="dec"><b>${j+1}</b><p>${esc(d)}</p></div>`).join('')}</div></section>
+  <section id="s-proto"><h3>Concept prototype <span class="chip">Try it</span></h3><div class="proto" id="pr-${x.proto}"></div></section>
+  <section id="s-trust"><h3>Trust &amp; guardrails</h3><p>${esc(x.trust)}</p><h3>Accessibility decision</h3><p>${esc(x.a)}</p></section>
+  <section id="s-out"><h3>Outcome</h3><p class="big">${esc(x.m)}</p><h3>What is still concept</h3><p>${esc(x.still)}</p></section>
+  <button class="next" data-next="${(i+1)%P.length}"><span class="mono">Next study</span><b>${esc(n.t)} →</b></button>
+ </div></div>`;
+ dlg.querySelector('.x').onclick=()=>dlg.close();
+ const pe=dlg.querySelector('.proto');pe.id='pr-'+x.proto;PROTO[x.proto](pe);
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;history.replaceState(null,'','#'+x.id)};
+dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return}const g=e.target.closest('[data-go]');if(g){dlg.querySelector('#s-'+g.dataset.go).scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}const nx=e.target.closest('[data-next]');if(nx)openStudy(+nx.dataset.next)});
+dlg.addEventListener('close',()=>{dlg.querySelectorAll('.proto').forEach(clearT);history.replaceState(null,'',location.pathname+location.search)});
+
+/* list */
+const list=document.getElementById('list');
+list.innerHTML=P.map((x,i)=>`<button class="item glass" data-i="${i}" style="--k:var(${x.k})" aria-haspopup="dialog"><img src="${x.img}" alt="${esc(x.t)} concept study cover" loading="lazy"><div><h3 class="disp">${esc(x.t)}</h3><p>${esc(x.o)}</p><div class="meta"><span>Concept study</span><span>${esc(x.role)}</span></div></div><span class="go">Open study →</span></button>`).join('');
+list.addEventListener('click',e=>{const b=e.target.closest('.item');if(b)openStudy(+b.dataset.i)});
+const hi=P.findIndex(x=>'#'+x.id===location.hash);if(hi>-1)openStudy(hi);
+
+const openPrices=()=>{dlg.className='';dlg.innerHTML=`<button class="x" aria-label="Close">×</button><div style="padding:32px 28px"><h2 id="dt" class="disp" style="font-size:52px;margin-bottom:6px">Prices</h2><p style="color:var(--soft);margin:0 0 16px">Fixed quote after the Blueprint. No surprise scope.</p><table class="pt">${PRICES.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table><p style="color:var(--soft);font-size:14px;margin-top:16px">Payments: Wise · Payoneer · Stripe · PayPal · India: bank, Razorpay</p></div>`;dlg.querySelector('.x').onclick=()=>dlg.close();dlg.showModal()};
+document.getElementById('allp').onclick=openPrices;
+
+/* a11y */
+const pref={hc:false,tx:false,rm:false};try{Object.assign(pref,JSON.parse(localStorage.getItem('as-a11y')||'{}'))}catch(e){}
+const mq=matchMedia('(prefers-reduced-motion: reduce)');
+const apply=()=>{root.classList.toggle('hc',pref.hc);document.body.classList.toggle('bigtxt',pref.tx);root.classList.toggle('still',pref.rm);still=pref.rm||mq.matches;try{localStorage.setItem('as-a11y',JSON.stringify(pref))}catch(e){};kick()};
+document.getElementById('a11yb').onclick=()=>{dlg.className='';const row=(k,l)=>`<button class="tg" data-k="${k}" aria-pressed="${pref[k]}">${l}<i></i></button>`;dlg.innerHTML=`<button class="x" aria-label="Close">×</button><div style="padding:32px 28px"><h2 id="dt" class="disp" style="font-size:44px;margin-bottom:12px">Accessibility</h2>${row('hc','High contrast')}${row('tx','Larger text')}${row('rm','Stop all motion')}<p style="color:var(--soft);font-size:14px;margin-top:12px">Saved on this device. Your system's reduced-motion setting always wins. <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG 2.2</a> · <a href="https://www.ada.gov/resources/web-guidance/">ADA</a></p></div>`;dlg.querySelector('.x').onclick=()=>dlg.close();dlg.querySelectorAll('.tg').forEach(b=>b.onclick=()=>{const k=b.dataset.k;pref[k]=!pref[k];b.setAttribute('aria-pressed',String(pref[k]));apply()});dlg.showModal()};
+
+/* clock + copy */
+const clk=document.getElementById('clk'),fmt=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'});const tick=()=>clk.textContent=fmt.format(new Date())+' IST';tick();setInterval(tick,15000);
+document.getElementById('copy').onclick=async()=>{const m=document.getElementById('cm');try{await navigator.clipboard.writeText('hello@ashutoshsharma.design');m.textContent='Email copied.'}catch(e){m.textContent='Copy was blocked here — the address is shown above.'}};
+
+/* magnetic */
+if(matchMedia('(pointer:fine)').matches)document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{if(still)return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+
+
+/* hero agent ticker */
+{const T=[['Intent · reading your request',12,0],['Plan · 4 steps · €984 order',34,1],['Rule crossed · €984 > €500 limit',52,2],['Waiting for you · Approve / Edit / Stop',70,3],['Approved by you · Undo for 10 min',100,4]];
+ const s=document.getElementById('tk-s'),b=document.getElementById('tk-b'),p=[...document.querySelectorAll('#tk-p span')],t=document.getElementById('tk-t');let i=0,sec=0;
+ const show=()=>{const x=T[i];s.innerHTML='<i></i>'+x[0];b.style.width=x[1]+'%';p.forEach((e,k)=>e.classList.toggle('on',k<=x[2]))};show();
+ setInterval(()=>{sec++;t.textContent='00:'+String(sec%60).padStart(2,'0');if(still||document.hidden)return;if(sec%3===0){i=(i+1)%T.length;show()}},1000)}
+
+/* lanyard badge physics */
+{const hang=document.getElementById('hang'),badge=document.getElementById('badge'),bb=document.getElementById('bb');
+ let th=.35,w=0,drag=false,last=0,lastTh=0;
+ const REM=()=>parseFloat(getComputedStyle(document.documentElement).fontSize)||16;const place=()=>{const r=bb.getBoundingClientRect();hang.style.left=r.width/2+'px';hang.style.top=2.5*REM()+'px'};place();addEventListener('resize',place);
+ const angTo=e=>{const r=bb.getBoundingClientRect(),ax=r.left+r.width/2,ay=r.top+2.5*REM();return Math.atan2(e.clientX-ax,e.clientY-ay)*-1};
+ badge.addEventListener('pointerdown',e=>{drag=true;badge.setPointerCapture(e.pointerId);lastTh=th;last=performance.now()});
+ badge.addEventListener('pointermove',e=>{if(!drag)return;const n=performance.now(),t=Math.max(-1.1,Math.min(1.1,angTo(e)));w=(t-th)/Math.max(8,n-last)*16;th=t;last=n;badge.style.setProperty('--ang',140+th*120+'deg')});
+ const up=()=>{drag=false};badge.addEventListener('pointerup',up);badge.addEventListener('pointercancel',up);
+ badge.tabIndex=0;badge.setAttribute('role','img');badge.setAttribute('aria-label','Ashutosh Sharma ID badge. Press arrow keys to swing.');
+ badge.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){w-=.06;e.preventDefault()}if(e.key==='ArrowRight'){w+=.06;e.preventDefault()}});
+ const loop=()=>{if(!drag&&!still){w+=-0.012*Math.sin(th);w*=.985;th+=w}if(still&&!drag){th*=.0;w=0}
+  hang.style.transform=`rotate(${th}rad)`;badge.style.setProperty('--ry',Math.max(-25,Math.min(25,w*260))+'deg');requestAnimationFrame(loop)};loop()}
+
+/* sections → steps */
+const secs=[...document.querySelectorAll('[data-step]')],dots=[...document.querySelectorAll('.rail a')],acc=['#E9B45E','#8EC9F2','#F2A6B9','#C8E86B','#E9B45E'];
+let prog=0,step=-1;
+const readProg=()=>{const mid=innerHeight*.55;let p=0;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=mid){const u=Math.min(1,Math.max(0,(mid-r.top)/Math.max(1,r.height)));const m=Math.min(1,Math.max(0,(u-.62)/.38));p=i+(i<secs.length-1?m:0)}});prog=Math.min(4,p);const s=Math.min(4,Math.round(Math.max(0,p-.2)));if(s!==step){step=s;dots.forEach((d,i)=>d.classList.toggle('on',i===s));root.style.setProperty('--c',acc[s])}kick()};
+const navEl=document.querySelector('nav');addEventListener('scroll',()=>{navEl.classList.toggle('sc',scrollY>40);readProg()},{passive:true});addEventListener('resize',readProg);
+
+/* ---------- particle morph ---------- */
+try{
+ if(!window.THREE)throw 0;
+ const mobile=innerWidth<820,cores=navigator.hardwareConcurrency||4,N=mobile?5200:cores<=4?8000:(innerWidth>2200&&cores>=8?16000:12000);
+ const canvas=document.getElementById('gl'),ren=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false});ren.setPixelRatio(Math.min(devicePixelRatio,mobile?1.4:1.75));
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=11;
+ const geo=new THREE.BufferGeometry(),pos=new Float32Array(N*3),col=new Float32Array(N*3);geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const dc=document.createElement('canvas');dc.width=dc.height=32;const g=dc.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,32,32);
+ const mat=new THREE.PointsMaterial({size:mobile?.085:.072,map:new THREE.CanvasTexture(dc),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+ const pts=new THREE.Points(geo,mat);scene.add(pts);
+ const R=Math.random;
+ // sampling helpers
+ const triArea=(a,b,c)=>{const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];const x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;return Math.sqrt(x*x+y*y+z*z)/2};
+ const sampleTris=(tris,n,out,off)=>{const A=tris.map(t=>triArea(...t)),S=A.reduce((a,b)=>a+b,0),cum=[];let s=0;A.forEach(a=>{s+=a;cum.push(s/S)});
+  for(let i=0;i<n;i++){const r=R();let k=0;while(cum[k]<r)k++;const[a,b,c]=tris[k];let u=R(),v=R();if(u+v>1){u=1-u;v=1-v}const j=(off+i)*3;out[j]=a[0]+(b[0]-a[0])*u+(c[0]-a[0])*v;out[j+1]=a[1]+(b[1]-a[1])*u+(c[1]-a[1])*v;out[j+2]=a[2]+(b[2]-a[2])*u+(c[2]-a[2])*v}};
+ const quad=(p,q,r,s)=>[[p,q,r],[p,r,s]];
+ const S=[0,1,2,3,4].map(()=>new Float32Array(N*3));
+ // 0 neural sphere
+ for(let i=0;i<N;i++){const j=i*3,y=1-2*R(),rr=Math.sqrt(1-y*y),a=R()*6.283,x=Math.cos(a)*rr,z=Math.sin(a)*rr;const n=1+.16*Math.sin(x*6+y*4)*Math.cos(z*5-y*3)+.06*Math.sin(a*9);const k=i%7===0?.55+R()*.4:1;S[0][j]=x*2.9*n*k;S[0][j+1]=y*2.9*n*k;S[0][j+2]=z*2.9*n*k}
+ // 1 laptop
+ {const t=[],W=2.6,D=1.8,H=1.75,tilt=-.32;  t.push(...quad([-W,-1.2,-D],[W,-1.2,-D],[W,-1.2,D],[-W,-1.2,D]));
+  t.push(...quad([-W,-1.2,D],[W,-1.2,D],[W,-1.05,D],[-W,-1.05,D]));
+  const s=(x,y)=>[x,-1.2+y*Math.cos(.3),-D-y*Math.sin(.3)*-.6];
+  t.push(...quad(s(-W,0),s(W,0),s(W,H*2),s(-W,H*2)));
+  const n1=Math.floor(N*.55),n2=N-n1;sampleTris(t,n1,S[1],0);
+  for(let i=0;i<n2;i++){const j=(n1+i)*3,ex=R()<.5;const x=(R()*2-1)*W,y=R()*H*2;const e=ex?(R()<.5?-W:W):x;const yy=ex?y:(R()<.5?0:H*2);const p=s(e,yy);S[1][j]=p[0];S[1][j+1]=p[1];S[1][j+2]=p[2]+.01}}
+ // 2 four-point star (Northstar)
+ {const pts2=[];for(let k=0;k<=160;k++){const a=k/160*6.283,r=1.0+2.0*Math.pow(Math.abs(Math.cos(2*a)),6);pts2.push([Math.cos(a)*r*.98,Math.sin(a)*r*.98])}
+  const tris=[];for(let k=0;k<160;k++){const p=pts2[k],q=pts2[k+1];tris.push([[0,0,.25],[p[0],p[1],0],[q[0],q[1],0]],[[0,0,-.25],[p[0],p[1],0],[q[0],q[1],0]])}
+  const n1=Math.floor(N*.7);sampleTris(tris,n1,S[2],0);for(let i=n1;i<N;i++){const j=i*3,a=R()*6.283,r=1.0+2.0*Math.pow(Math.abs(Math.cos(2*a)),6);S[2][j]=Math.cos(a)*r;S[2][j+1]=Math.sin(a)*r;S[2][j+2]=(R()-.5)*.04}}
+ // 3 shield with check
+ {const outline=[[-2,2.2],[0,2.6],[2,2.2],[2,0.4],[1.4,-1.4],[0,-2.6],[-1.4,-1.4],[-2,0.4]];
+  const tris=[];for(let k=0;k<outline.length;k++){const p=outline[k],q=outline[(k+1)%outline.length];tris.push([[0,0,.2],[p[0],p[1],0],[q[0],q[1],0]])}
+  const n1=Math.floor(N*.55);sampleTris(tris,n1,S[3],0);
+  const edge=[];for(let k=0;k<outline.length;k++){const p=outline[k],q=outline[(k+1)%outline.length];edge.push([p,q])}
+  const n2=Math.floor(N*.25);for(let i=0;i<n2;i++){const e=edge[i%edge.length],t=R(),j=(n1+i)*3;S[3][j]=e[0][0]+(e[1][0]-e[0][0])*t;S[3][j+1]=e[0][1]+(e[1][1]-e[0][1])*t;S[3][j+2]=.3}
+  const ck=[[-1,.1],[-.25,-.75],[1.2,1]];for(let i=n1+n2;i<N;i++){const j=i*3,seg=R()<.4?0:1,t=R(),a=ck[seg],b=ck[seg+1];S[3][j]=a[0]+(b[0]-a[0])*t+(R()-.5)*.12;S[3][j+1]=a[1]+(b[1]-a[1])*t+(R()-.5)*.12;S[3][j+2]=.5}}
+ // 4 paper plane
+ {const n=[3.2,0,0],tl=[-2.4,.2,-2.2],tr=[-2.4,.2,2.2],k=[-2.2,-.9,0],m=[-2.4,.25,0];
+  sampleTris([[n,tl,m],[n,tr,m],[n,m,k]],N,S[4],0)}
+ const ph=new Float32Array(N),br=new Float32Array(N);for(let i=0;i<N;i++){ph[i]=R()*6.283;br[i]=.35+R()*.65}
+ const PAL=['#E9B45E','#8EC9F2','#F2A6B9','#C8E86B','#E9B45E'].map(c=>new THREE.Color(c)),GOLD=new THREE.Color('#E9B45E');
+ const off=new Float32Array(N*2),mouse={x:9e9,y:9e9,vx:0,vy:0};
+ addEventListener('pointermove',e=>{const nx=e.clientX/innerWidth*2-1,ny=-(e.clientY/innerHeight)*2+1;const v=new THREE.Vector3(nx,ny,.5).unproject(cam).sub(cam.position).normalize();const d=-cam.position.z/v.z;const wx=cam.position.x+v.x*d-pts.position.x,wy=cam.position.y+v.y*d-pts.position.y;mouse.vx=mouse.x>1e8?0:wx-mouse.x;mouse.vy=mouse.y>1e8?0:wy-mouse.y;mouse.x=wx;mouse.y=wy;kick()},{passive:true});
+ const size=()=>{const w=innerWidth,h=innerHeight;ren.setPixelRatio(Math.min(devicePixelRatio,mobile?1.4:1.75,Math.sqrt(8.3e6/(w*h))));ren.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<820?16:11;cam.updateProjectionMatrix()};
+ const ro=new ResizeObserver(()=>{size();kick()});ro.observe(document.body);size();
+ let sm=0,raf=0;const t0=performance.now(),cur=new THREE.Color();
+ const frame=now=>{raf=0;const t=(now-t0)/1000;sm+=(prog-sm)*(still?1:.07);
+  const a=Math.min(4,Math.floor(sm)),b=Math.min(4,a+1),f0=sm-a,f=f0*f0*(3-2*f0);
+  cur.copy(PAL[a]).lerp(PAL[b],f).lerp(GOLD,.4).multiplyScalar(1.25);
+  const scatter=Math.sin(f0*Math.PI)*.9*(still?0:1);
+  for(let i=0;i<N;i++){const j=i*3,k=i*2;let x=S[a][j]+(S[b][j]-S[a][j])*f,y=S[a][j+1]+(S[b][j+1]-S[a][j+1])*f,z=S[a][j+2]+(S[b][j+2]-S[a][j+2])*f;
+   if(!still){const s=Math.sin(t*.9+ph[i]);x+=Math.cos(ph[i]*3)*scatter*.5+s*.02;y+=Math.sin(ph[i]*5)*scatter*.5+Math.cos(t*.7+ph[i])*.02;z+=Math.sin(ph[i]*2)*scatter*.5;
+    const dx=x+off[k]-mouse.x,dy=y+off[k+1]-mouse.y,d2=dx*dx+dy*dy;if(d2<1.8){const d=Math.sqrt(d2)+.001,q=(1-d/1.34)*.12;off[k]+=dx/d*q+mouse.vx*.15;off[k+1]+=dy/d*q+mouse.vy*.15}}
+   off[k]*=.93;off[k+1]*=.93;pos[j]=x+off[k];pos[j+1]=y+off[k+1];pos[j+2]=z;const l=br[i]*(pref.hc?.45:1);col[j]=cur.r*l;col[j+1]=cur.g*l;col[j+2]=cur.b*l}
+  mouse.vx*=.8;mouse.vy*=.8;geo.attributes.position.needsUpdate=geo.attributes.color.needsUpdate=true;
+  const m=innerWidth<820,L=[[3.4,0,1.18,-.35,.12],[3.6,.4,1.0,-.45,.32],[4.3,1.0,.9,-.25,.05],[3.8,.5,1.0,-.3,.08],[3.9,2.1,.85,-.55,.25]],la=L[a],lb=L[b],mix=k=>la[k]+(lb[k]-la[k])*f;
+  const asp=Math.min(1.6,Math.max(.9,(innerWidth/innerHeight)/1.6));pts.position.x=m?0:mix(0)*asp;pts.position.y=m?1.4:mix(1);pts.scale.setScalar(m?.95:mix(2));mat.opacity=m?.5:1;
+  pts.rotation.y=still?mix(3):mix(3)+Math.sin(t*.25)*.28;pts.rotation.x=still?mix(4):mix(4)+Math.sin(t*.2)*.06;
+  ren.render(scene,cam);
+  if(!still&&!document.hidden)raf=requestAnimationFrame(frame)};
+ kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+ document.addEventListener('visibilitychange',kick);
+}catch(err){document.getElementById('gl').style.display='none'}
+apply();readProg();
+}
+</script>
+</body>
+</html>
