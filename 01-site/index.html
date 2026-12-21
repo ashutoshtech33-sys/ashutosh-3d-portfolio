@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ashutosh Sharma 3D portfolio</title>
+<title>Ashutosh Sharma — Brand AI product designer &amp; creative architect</title>
 <meta name="claude:search" content="An immersive dark 3D portfolio for an AI product and brand designer. A golden particle cloud morphs into a neural sphere, a laptop, a four-point star, a shield and a paper plane as you scroll, while a hanging ID badge can be dragged and swung. Seven case studies open as detailed panels with small interactive prototypes. Similar to award-style WebGL particle websites.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@500;600&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -53,7 +53,32 @@ nav{transition:background .3s,border-color .3s;border-bottom:1px solid transpare
 .rail a span{position:absolute;right:1.375rem;white-space:nowrap;font-size:0.8125rem;color:var(--soft);opacity:0;transition:opacity .2s;pointer-events:none}.rail a:hover span,.rail a:focus span{opacity:1}
 @media(max-width:820px){.rail{display:none}}
 </style>
-<canvas id="gl" aria-hidden="true"></canvas><div class="vig" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<style>
+/* v3 · parallax + 3D tilt + cursor ring */
+.hero .wrap{transform:translate3d(0,calc(var(--hp,0)*-7rem),0);opacity:calc(1 - var(--hp,0)*.7)}
+.hero h1 .ln{transform:translate3d(calc(var(--mx,0)*var(--d,0)*1rem),calc(var(--my,0)*var(--d,0)*.6rem),0)}
+.hero h1 .ln:nth-child(1){--d:.5}.hero h1 .ln:nth-child(2){--d:1.1}.hero h1 .ln:nth-child(3){--d:1.7}
+.hero .eyebrow{transform:translate3d(calc(var(--mx,0)*-.4rem),calc(var(--my,0)*-.3rem),0)}
+.hero .tick{transform:perspective(50rem) rotateY(calc(var(--mx,0)*-12deg)) rotateX(calc(var(--my,0)*9deg)) translate3d(calc(var(--mx,0)*-.8rem),0,0)}
+.sh h2{will-change:transform}
+@media (pointer:fine){
+ .tilt{position:relative;transform:perspective(60rem) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.8,.2,1),border-color .3s}
+ .tilt.on{transition:transform .14s linear,border-color .3s}
+ .item.tilt:hover,.item.tilt:focus-visible{transform:perspective(60rem) translateX(.5rem) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+ .tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(26rem circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.10),transparent 50%);opacity:0;transition:opacity .35s}
+ .tilt.on::after{opacity:1}
+ .cring{position:fixed;left:0;top:0;z-index:60;width:2.25rem;height:2.25rem;margin:-1.125rem 0 0 -1.125rem;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s}
+ .cring::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--gold) 75%,transparent);box-shadow:0 0 1.25rem color-mix(in srgb,var(--gold) 30%,transparent);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
+ .cring.show{opacity:1}.cring.big::before{transform:scale(1.7);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+ .cring.tap::before{animation:tap .5s cubic-bezier(.2,.8,.2,1)}
+}
+@keyframes tap{0%{transform:scale(.6)}60%{transform:scale(2.2);opacity:.3}100%{transform:scale(1)}}
+@media (pointer:coarse){.cring{display:none}}
+.still .hero .wrap,.still .hero h1 .ln,.still .hero .eyebrow,.still .hero .tick,.still .tilt,.still .sh h2{transform:none!important;opacity:1!important}
+.still .cring{display:none}
+@media (prefers-reduced-motion:reduce){.hero .wrap,.hero h1 .ln,.hero .eyebrow,.hero .tick,.tilt,.sh h2{transform:none!important;opacity:1!important}.cring{display:none}}
+</style>
+<canvas id="gl" aria-hidden="true"></canvas><div class="cring" id="cring" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 <a class="btn p skip" href="#work">Skip to content</a>
 <nav aria-label="Main"><a class="logo" href="#top">Ashutosh Sharma</a><div class="lk"><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="#about">About</a><a href="#contact">Contact</a></div><a class="btn p sm mag" href="#contact" style="min-height:44px">Book a Blueprint</a></nav>
 <div class="rail" aria-label="Sections"><a href="#top" data-s="0"><span>Intent</span></a><a href="#work" data-s="1"><span>Work</span></a><a href="#expertise" data-s="2"><span>Expertise</span></a><a href="#about" data-s="3"><span>Trust</span></a><a href="#contact" data-s="4"><span>Contact</span></a></div>
@@ -103,7 +128,7 @@ nav{transition:background .3s,border-color .3s;border-bottom:1px solid transpare
     <h1 class="disp" aria-label="Design trust into AI"><span class="ln" aria-hidden="true"><span>Design</span></span><span class="ln" aria-hidden="true"><span><span class="rot"><i>trust</i><i>control</i><i>clarity</i><i>taste</i></span></span></span><span class="ln" aria-hidden="true"><span>into AI</span></span></h1>
     <div class="hgrid">
       <div>
-        <p class="lead">I'm Ashutosh — a senior AI product &amp; brand designer. I design the trust layer for AI agents and ship it in React.</p>
+        <p class="lead">I'm Ashutosh — a brand AI product designer and creative architect. I design the trust layer for AI agents and build it full-stack.</p>
         <p class="sub">Agent workflows, AI design review, brand systems for AI products and evals dashboards — designed in Figma, animated, and accessible to WCAG 2.2 AA.</p>
         <div class="cta"><a class="btn p mag" href="#contact">Book a Blueprint call</a><a class="btn mag" href="#work">See the work</a></div>
       </div>
@@ -115,10 +140,79 @@ nav{transition:background .3s,border-color .3s;border-bottom:1px solid transpare
       </div>
     </div>
     <div class="stats"><span><b>7</b>concept studies</span><span><b>Figma → React</b>design + build</span><span><b>WCAG 2.2 AA</b>by default</span><span><b>India</b>working worldwide</span></div>
-    <p class="cue" aria-hidden="true"><i></i>Scroll — the particles follow the story</p>
+    <p class="cue" aria-hidden="true"><i></i>Scroll to morph · move to bend gravity · click for a shockwave</p>
   </div>
   <div class="mq" aria-hidden="true"><div><span>Agent UX</span><span>AI design review</span><span>Brand for AI</span><span>Evals &amp; observability</span><span>MCP Apps</span><span>Figma → React</span><span>WCAG 2.2 AA</span><span>Agent UX</span><span>AI design review</span><span>Brand for AI</span><span>Evals &amp; observability</span><span>MCP Apps</span><span>Figma → React</span><span>WCAG 2.2 AA</span></div></div>
 </header>
+<style>
+/* v4 · Top-2 3D showcase (pin-style) + kinetic parallax band */
+.feat{position:relative;z-index:2;padding-block:clamp(4rem,9vw,8rem) 0}
+.stage{--bg:#E9B45E;--bg2:#F6D9A3;--fi:#141018;position:relative;height:clamp(38rem,86svh,60rem);border-radius:2.5rem;overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,var(--bg2),var(--bg) 62%);color:var(--fi);transition:background .9s,color .6s,transform .8s cubic-bezier(.2,.8,.2,1);isolation:isolate;touch-action:pan-y;box-shadow:0 2rem 6rem -2rem color-mix(in srgb,var(--bg) 45%,transparent)}
+.stage.spatial{transform:perspective(90rem) rotateX(var(--sx,5deg)) rotateY(var(--sy,-9deg)) scale(.97)}
+.fbig{position:absolute;left:4%;top:5%;z-index:0;margin:0;white-space:nowrap;font:400 clamp(3.5rem,9.5vw,11rem)/.9 Anton,sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:color-mix(in srgb,var(--fi) 9%,transparent);pointer-events:none;transform:translate3d(calc(var(--mx,0)*-1.2rem),calc(var(--fp,0)*-4rem),0)}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;cursor:grab}
+#fx:active{cursor:grabbing}
+.blob{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.75),color-mix(in srgb,var(--bg2) 70%,#fff) 45%,color-mix(in srgb,var(--bg) 80%,#000) 100%);transform:translate3d(calc(var(--mx,0)*var(--z)*1rem),calc(var(--my,0)*var(--z)*.8rem + var(--fp,0)*var(--z)*-2.5rem),0);transition:background .9s}
+.blob.a{--z:-2;width:9rem;height:9rem;right:6%;top:9%;opacity:.55}
+.blob.b{--z:3;width:4.5rem;height:4.5rem;left:46%;bottom:12%;opacity:.7}
+.blob.c{--z:-4;width:15rem;height:15rem;right:-4rem;bottom:-5rem;opacity:.35}
+.blob.d{--z:5;width:2.5rem;height:2.5rem;left:38%;top:16%;opacity:.8}
+.fcopy{position:absolute;z-index:2;left:clamp(1.5rem,4vw,4rem);bottom:clamp(1.5rem,4vw,3.5rem);width:min(34rem,44%);pointer-events:none}
+.fcopy>*{pointer-events:auto}
+.fno{display:inline-flex;gap:.5rem;align-items:center;font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 1rem;padding:.45rem .8rem;border-radius:99rem;background:color-mix(in srgb,var(--fi) 9%,transparent)}
+.ftitle{font:400 clamp(2.75rem,5.5vw,5.5rem)/.9 Anton,sans-serif;text-transform:uppercase;margin:0 0 .85rem}
+.fline{font:500 clamp(1.1rem,1rem + .45vw,1.5rem)/1.3 Outfit,sans-serif;margin:0 0 .75rem;max-width:30ch}
+.fwhy{margin:0 0 1.1rem;font-size:var(--fs-s);opacity:.85;max-width:44ch}
+.fchips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0 0 1.4rem;padding:0}
+.fchips li{font-size:.8125rem;padding:.35rem .7rem;border-radius:99rem;border:1px solid color-mix(in srgb,var(--fi) 28%,transparent)}
+.fcta{display:flex;gap:.6rem;flex-wrap:wrap}
+.stage .btn.dk{background:var(--fi);color:var(--bg);border-color:transparent}
+.stage .btn.gh{background:transparent;color:var(--fi);border:1.5px solid color-mix(in srgb,var(--fi) 40%,transparent)}
+.stage .btn.gh[aria-pressed=true]{background:color-mix(in srgb,var(--fi) 12%,transparent)}
+.swap .fcopy>*{animation:fin .7s cubic-bezier(.2,.8,.2,1) both}.swap .fcopy>*:nth-child(2){animation-delay:.05s}.swap .fcopy>*:nth-child(3){animation-delay:.1s}.swap .fcopy>*:nth-child(n+4){animation-delay:.15s}
+@keyframes fin{from{opacity:0;transform:translateY(1.25rem)}}
+.fnav{position:absolute;z-index:3;right:clamp(1.25rem,3vw,2.5rem);bottom:clamp(1.25rem,3vw,2.5rem);display:flex;align-items:center;gap:.6rem}
+.fnav button{width:3rem;height:3rem;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--fi) 40%,transparent);background:transparent;color:var(--fi);font:600 1.1rem Outfit;cursor:pointer}
+.fnav button:hover{background:color-mix(in srgb,var(--fi) 12%,transparent)}
+.fdots{display:flex;gap:.4rem}.fdots button{width:2.75rem;height:.4rem;border-radius:1rem;border:0;padding:0;background:color-mix(in srgb,var(--fi) 22%,transparent);overflow:hidden;position:relative}
+.fdots button::after{content:"";position:absolute;inset:0;background:var(--fi);transform:scaleX(0);transform-origin:left}
+.fdots button[aria-current=true]::after{animation:fill var(--dur,7s) linear forwards}.paused .fdots button[aria-current=true]::after,.still .fdots button[aria-current=true]::after{animation:none;transform:scaleX(1)}
+@keyframes fill{to{transform:scaleX(1)}}
+.fhint{position:absolute;z-index:2;right:clamp(1.25rem,3vw,2.5rem);top:clamp(1.25rem,3vw,2.25rem);margin:0;font-size:.8125rem;padding:.4rem .75rem;border-radius:99rem;background:color-mix(in srgb,var(--fi) 9%,transparent)}
+.stage :focus-visible{outline:3px solid var(--fi);outline-offset:3px}
+@media(max-width:900px){.stage{height:auto;min-height:46rem}.fcopy{position:relative;left:auto;bottom:auto;width:auto;padding:22rem 1.5rem 6rem}.fbig{font-size:clamp(3rem,13vw,6rem);white-space:normal;top:4.5rem}.fnav{left:1.5rem;right:auto}.fhint{left:1.5rem;right:auto}}
+.kin{position:relative;z-index:2;overflow:hidden;padding-block:clamp(3rem,7vw,6rem) 0;pointer-events:none}
+.kr{display:flex;gap:3rem;white-space:nowrap;font:400 clamp(3.5rem,10vw,12rem)/1 Anton,sans-serif;text-transform:uppercase;will-change:transform}
+.kr span{flex:none}.kr span::after{content:"✦";margin-left:3rem;color:var(--gold);-webkit-text-stroke:0}
+.kr.o{color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 45%,transparent);margin-left:-30vw}
+.still .stage,.still .fbig,.still .blob,.still .kr{transform:none!important}
+@media (prefers-reduced-motion:reduce){.stage,.fbig,.blob,.kr{transform:none!important}.swap .fcopy>*{animation:none}.fdots button::after{animation:none!important;transform:scaleX(1)}}
+</style>
+<section class="feat" id="featured" aria-labelledby="fh">
+  <div class="wrap">
+    <div class="sh"><h2 class="disp" id="fh">Top 2<br><span style="color:var(--gold)">picks</span></h2><p>If you only look at two studies, look at these. They cover the two problems AI teams struggle with most in 2027: trusting agents and debugging them.</p></div>
+    <div class="stage swap" id="stage" role="region" aria-roledescription="carousel" aria-label="Top two concept studies">
+      <p class="fbig" aria-hidden="true">Agent Command</p>
+      <i class="blob a" aria-hidden="true"></i><i class="blob b" aria-hidden="true"></i><i class="blob c" aria-hidden="true"></i><i class="blob d" aria-hidden="true"></i>
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <p class="fhint" aria-hidden="true">Drag to spin · move to look around</p>
+      <div class="fcopy" aria-live="polite">
+        <p class="fno mono">01 / 02 · Top pick</p>
+        <h3 class="ftitle">Agent Command</h3>
+        <p class="fline"></p>
+        <p class="fwhy"></p>
+        <ul class="fchips"></ul>
+        <div class="fcta"><button class="btn dk" type="button" data-fopen aria-haspopup="dialog">Open the study</button><button class="btn gh" type="button" id="xr" aria-pressed="false">Spatial view</button></div>
+      </div>
+      <div class="fnav"><button type="button" data-fp aria-label="Previous pick">←</button><div class="fdots"><button type="button" aria-label="Show pick 1"></button><button type="button" aria-label="Show pick 2"></button></div><button type="button" data-fn aria-label="Next pick">→</button></div>
+    </div>
+  </div>
+  <div class="kin" aria-hidden="true">
+    <div class="kr" data-parx="-1"><span>Brand AI product</span><span>Creative architect</span><span>AI UI/UX</span><span>Full-stack</span><span>Brand AI product</span><span>Creative architect</span></div>
+    <div class="kr o" data-parx="1"><span>Trust layers</span><span>Agent UX</span><span>Spatial UI</span><span>Brand systems</span><span>Trust layers</span><span>Agent UX</span></div>
+  </div>
+</section>
+
 
 <style>
 .sec{padding-block:clamp(5rem,12vw,10rem)}
@@ -137,6 +231,7 @@ nav{transition:background .3s,border-color .3s;border-bottom:1px solid transpare
 .item .go{font:600 0.9375rem Outfit,sans-serif;color:var(--k);white-space:nowrap}
 @media(max-width:820px){.item{grid-template-columns:minmax(0,1fr);gap:0.875rem;padding:0.75rem}.item .go{display:none}}
 .note{color:var(--soft);font-size:0.875rem;margin-top:1.125rem}
+.item .meta span.tp{background:var(--gold);color:#0B0B0F;border-color:transparent;font-weight:600}
 </style>
 <section class="band sec" id="work" data-step="1" aria-labelledby="wh">
   <div class="wrap">
@@ -306,20 +401,20 @@ dialog.study{width:min(70rem,96vw)}
 <script>
 {
 const P=[
-{id:'design-eval-studio',img:'covers/01-design-eval-studio.jpg',k:'--amber',proto:'eval',t:'Design Eval Studio',o:'A rubric that makes AI-generated UI better every release.',role:'Rubric author · product design',time:'3 weeks · concept',tools:'Figma · Figma AI · WCAG 2.2',
- ctx:'An AI lab reviews thousands of model-generated screens a week and needs designers who score them the same way.',p:'Reviewers disagree, feedback is vague ("looks off"), and nothing feeds back into the model.',d:['Anchored rubric, not taste: 8 criteria, each with a 1 and a 5 example.','Every comment ships with a pinned fix and a severity.','Accessibility is a scored criterion, not a footnote.'],trust:'Reviewers see the prompt and the model, and every score needs a written reason — no silent scoring.',a:'Contrast and interaction states are scored on every output; the review workspace is fully keyboard driven.',m:'Reviewer agreement 0.48 → 0.81 (modeled)',still:'The rubric has not been calibrated against a real reviewer panel; agreement numbers are modeled.'},
-{id:'agent-command',img:'covers/02-agent-command.jpg',k:'--rose',proto:'agent',t:'Agent Command',o:'Let an agent act on real money, with a human one click away.',role:'Product design + design engineering',time:'4 weeks · concept',tools:'Figma · React · prototype',
+{id:'agent-command',top:1,img:'covers/02-agent-command.jpg',k:'--rose',proto:'agent',t:'Agent Command',o:'Let an agent act on real money, with a human one click away.',role:'Product design + design engineering',time:'4 weeks · concept',tools:'Figma · React · prototype',
  ctx:'An operations manager at a mid-size distributor lets a procurement agent reorder stock.',p:'Managers cannot see what the agent will do, stop it mid-run or undo mistakes — so nobody turns it on.',d:['Preview before action: plan, data touched and the rule it crosses.','Interrupt, don\'t block: approval only when a rule is crossed mid-run.','Undo beats confirm: an undo window plus a full audit trail.'],trust:'Spend rules, a mid-run interrupt, an undo window and an audit trail of who approved what.',a:'Status changes are announced to screen readers; every state uses colour, icon and words.',m:'Agent adoption 18% → 61% of eligible orders (modeled)',still:'No live ERP integration; prices and suppliers are mock data.'},
-{id:'trace-lens',img:'covers/03-trace-lens.jpg',k:'--lilac',proto:'trace',t:'Trace Lens',o:'Find why an agent failed in three clicks, then turn it into a test.',role:'Product design · data UI',time:'5 weeks · concept',tools:'Figma · AgentOS atoms (credited) · React',
+{id:'trace-lens',top:2,img:'covers/03-trace-lens.jpg',k:'--lilac',proto:'trace',t:'Trace Lens',o:'Find why an agent failed in three clicks, then turn it into a test.',role:'Product design · data UI',time:'5 weeks · concept',tools:'Figma · AgentOS atoms (credited) · React',
  ctx:'An AI platform team triages failed agent runs every morning before standup.',p:'Logs are walls of JSON, evals live in notebooks, and cost surprises finance.',d:['Triage first: the failed step glows without a click.','Failures become tests in one click.','Cost is a design surface: budget line and annotated spikes.'],trust:'An eval created from a failure is reviewed by a person before it can block a release.',a:'The trace tree works with arrow keys and screen readers; status colours pass AA with icons.',m:'Triage ~10 min → ~2 min (modeled)',still:'Trace data is synthetic; triage time is modeled.'},
-{id:'coach-ai',img:'covers/04-coach-ai.jpg',k:'--lime',proto:'coach',t:'Coach AI',o:'A coach that remembers your goal and knows when to hand off.',role:'Conversation design · mobile',time:'3 weeks · concept',tools:'FigJam · Figma · prototype',
- ctx:'A wellbeing app wants a coach for daily focus and sleep habits.',p:'Coaching bots feel like generic chat: no memory, no structure, and no safe exit when things get serious.',d:['Structure inside chat: plan cards and quick replies.','Memory you can see, edit and delete.','Knowing when to stop: a calm hand-off to people.'],trust:'On sensitive topics the coach stops advising and offers human support.',a:'Works at 200% text size, logical reading order per chat turn, 44pt targets.',m:'7-day retention 22% → 41% (modeled)',still:'Not tested with real users; retention is modeled.'},
-{id:'lumen-ai-design-system',img:'covers/05-lumen-ai-design-system.jpg',k:'--sky',proto:'lumen',t:'Lumen AI Design System',o:'Tokens, components and AI patterns that ship to React.',role:'Design systems · engineering',time:'4 weeks · concept',tools:'Figma variables · Code Connect naming · Tailwind',
- ctx:'Four product squads build AI features on one platform.',p:'Each squad rebuilds chat bubbles, citations and approval bars; dark mode breaks contrast.',d:['AI patterns are first-class components.','Modes, not duplicates: one variable set for dark and light.','Handoff is token names, not redlines.'],trust:'An "AI generated" disclosure label is a required part of every generated-content component.',a:'A contrast matrix proves every text/background pair; one focus-ring spec everywhere.',m:'New AI screen: 3 days → 1 day (modeled)',still:'Tokens are not yet consumed by a production codebase.'},
 {id:'inline-apps',img:'covers/06-inline-apps.jpg',k:'--sky',proto:'inline',t:'Inline Apps',o:'Your product inside AI assistants — on-brand and accessible.',role:'Product design · Figma Make',time:'3 weeks · concept',tools:'Figma · Figma Make · GliaKit AI atoms (credited)',
  ctx:'A travel SaaS wants people to book from inside AI assistants.',p:'Free-form generated UI breaks brand and accessibility; static UI cannot adapt.',d:['Constrained, not free-form: the model picks from a small kit.','Host-adaptive tokens for dark and light hosts.','Money leaves the chat: payment confirms in the product.'],trust:'Payment never happens inside the chat; the product confirms it.',a:'Arrow-key selection inside the card, visible focus in a sandboxed frame, AI disclosure label.',m:'In-chat booking completion 34% (modeled)',still:'Not running inside a real assistant host; completion is modeled.'},
+{id:'design-eval-studio',img:'covers/01-design-eval-studio.jpg',k:'--amber',proto:'eval',t:'Design Eval Studio',o:'A rubric that makes AI-generated UI better every release.',role:'Rubric author · product design',time:'3 weeks · concept',tools:'Figma · Figma AI · WCAG 2.2',
+ ctx:'An AI lab reviews thousands of model-generated screens a week and needs designers who score them the same way.',p:'Reviewers disagree, feedback is vague ("looks off"), and nothing feeds back into the model.',d:['Anchored rubric, not taste: 8 criteria, each with a 1 and a 5 example.','Every comment ships with a pinned fix and a severity.','Accessibility is a scored criterion, not a footnote.'],trust:'Reviewers see the prompt and the model, and every score needs a written reason — no silent scoring.',a:'Contrast and interaction states are scored on every output; the review workspace is fully keyboard driven.',m:'Reviewer agreement 0.48 → 0.81 (modeled)',still:'The rubric has not been calibrated against a real reviewer panel; agreement numbers are modeled.'},
+{id:'lumen-ai-design-system',img:'covers/05-lumen-ai-design-system.jpg',k:'--sky',proto:'lumen',t:'Lumen AI Design System',o:'Tokens, components and AI patterns that ship to React.',role:'Design systems · engineering',time:'4 weeks · concept',tools:'Figma variables · Code Connect naming · Tailwind',
+ ctx:'Four product squads build AI features on one platform.',p:'Each squad rebuilds chat bubbles, citations and approval bars; dark mode breaks contrast.',d:['AI patterns are first-class components.','Modes, not duplicates: one variable set for dark and light.','Handoff is token names, not redlines.'],trust:'An "AI generated" disclosure label is a required part of every generated-content component.',a:'A contrast matrix proves every text/background pair; one focus-ring spec everywhere.',m:'New AI screen: 3 days → 1 day (modeled)',still:'Tokens are not yet consumed by a production codebase.'},
 {id:'northstar',img:'covers/07-northstar.jpg',k:'--amber',proto:'star',t:'Northstar',o:'A brand identity for an AI agent platform — a mark that opens when the agent acts.',role:'Brand identity · motion',time:'4 weeks · concept',tools:'Figma · Framer motion · brand guidelines',
- ctx:'A young agent platform needs a brand that feels trustworthy, not magical.',p:'AI brands look alike — purple gradients, sparkles, vague promises — and users can\'t tell what the agent is doing.',d:['A mark with states: the star opens only when the agent acts.','Voice rule: say what you will do, then do it.','Brand colours double as UI status colours.'],trust:'The logo never shows "acting" unless the agent is actually acting — brand motion is honest status.',a:'Brand colours pass AA as UI states; every motion has a still version.',m:'Brand recall in a 5-second test 31% → 58% (modeled)',still:'No real launch; recall numbers are modeled.'}];
+ ctx:'A young agent platform needs a brand that feels trustworthy, not magical.',p:'AI brands look alike — purple gradients, sparkles, vague promises — and users can\'t tell what the agent is doing.',d:['A mark with states: the star opens only when the agent acts.','Voice rule: say what you will do, then do it.','Brand colours double as UI status colours.'],trust:'The logo never shows "acting" unless the agent is actually acting — brand motion is honest status.',a:'Brand colours pass AA as UI states; every motion has a still version.',m:'Brand recall in a 5-second test 31% → 58% (modeled)',still:'No real launch; recall numbers are modeled.'},
+{id:'coach-ai',img:'covers/04-coach-ai.jpg',k:'--lime',proto:'coach',t:'Coach AI',o:'A coach that remembers your goal and knows when to hand off.',role:'Conversation design · mobile',time:'3 weeks · concept',tools:'FigJam · Figma · prototype',
+ ctx:'A wellbeing app wants a coach for daily focus and sleep habits.',p:'Coaching bots feel like generic chat: no memory, no structure, and no safe exit when things get serious.',d:['Structure inside chat: plan cards and quick replies.','Memory you can see, edit and delete.','Knowing when to stop: a calm hand-off to people.'],trust:'On sensitive topics the coach stops advising and offers human support.',a:'Works at 200% text size, logical reading order per chat turn, 44pt targets.',m:'7-day retention 22% → 41% (modeled)',still:'Not tested with real users; retention is modeled.'}];
 const PRICES=[['AI design review & evaluation','from $60/hr'],['Product design · AI SaaS','from $45/hr'],['Brand & design systems for AI products','from $45/hr'],['Starter AI UX audit · 3–4 days','$900'],['AI UX Blueprint · 2 weeks · credited to a build','$2,200'],['Builds · scoped after the Blueprint','typical $8k–16k'],['Design partner','from $4,000/mo']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const root=document.documentElement,dlg=document.getElementById('dlg');
@@ -439,7 +534,7 @@ dlg.addEventListener('close',()=>{dlg.querySelectorAll('.proto').forEach(clearT)
 
 /* list */
 const list=document.getElementById('list');
-list.innerHTML=P.map((x,i)=>`<button class="item glass" data-i="${i}" style="--k:var(${x.k})" aria-haspopup="dialog"><img src="${x.img}" alt="${esc(x.t)} concept study cover" loading="lazy"><div><h3 class="disp">${esc(x.t)}</h3><p>${esc(x.o)}</p><div class="meta"><span>Concept study</span><span>${esc(x.role)}</span></div></div><span class="go">Open study →</span></button>`).join('');
+list.innerHTML=P.map((x,i)=>`<button class="item glass" data-i="${i}" style="--k:var(${x.k})" aria-haspopup="dialog"><img src="${x.img}" alt="${esc(x.t)} concept study cover" loading="lazy"><div><h3 class="disp">${esc(x.t)}</h3><p>${esc(x.o)}</p><div class="meta">${x.top?`<span class="tp">#${x.top} pick</span>`:''}<span>Concept study</span><span>${esc(x.role)}</span></div></div><span class="go">Open study →</span></button>`).join('');
 list.addEventListener('click',e=>{const b=e.target.closest('.item');if(b)openStudy(+b.dataset.i)});
 const hi=P.findIndex(x=>'#'+x.id===location.hash);if(hi>-1)openStudy(hi);
 
@@ -485,33 +580,88 @@ let prog=0,step=-1;
 const readProg=()=>{const mid=innerHeight*.55;let p=0;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=mid){const u=Math.min(1,Math.max(0,(mid-r.top)/Math.max(1,r.height)));const m=Math.min(1,Math.max(0,(u-.62)/.38));p=i+(i<secs.length-1?m:0)}});prog=Math.min(4,p);const s=Math.min(4,Math.round(Math.max(0,p-.2)));if(s!==step){step=s;dots.forEach((d,i)=>d.classList.toggle('on',i===s));root.style.setProperty('--c',acc[s])}kick()};
 const navEl=document.querySelector('nav');addEventListener('scroll',()=>{navEl.classList.toggle('scrolled',scrollY>40);readProg()},{passive:true});addEventListener('resize',readProg);
 
-/* ---------- particle morph ---------- */
+/* ---------- parallax, 3D tilt, cursor ring ---------- */
+const fine=matchMedia('(pointer:fine)').matches;
+const ptr={x:0,y:0,sx:0,sy:0};let pr=0;
+document.querySelectorAll('.ex,.item').forEach(e=>e.classList.add('tilt'));
+document.querySelectorAll('.sh h2').forEach(e=>e.dataset.par='.14');
+const pars=[...document.querySelectorAll('[data-par],[data-parx]')],ring=document.getElementById('cring');
+const ptick=()=>{pr=0;if(still){root.style.setProperty('--mx',0);root.style.setProperty('--my',0);root.style.setProperty('--hp',0);pars.forEach(e=>e.style.transform='');return}
+ ptr.sx+=(ptr.x-ptr.sx)*.08;ptr.sy+=(ptr.y-ptr.sy)*.08;
+ root.style.setProperty('--mx',ptr.sx.toFixed(4));root.style.setProperty('--my',ptr.sy.toFixed(4));
+ const h=innerHeight;root.style.setProperty('--hp',Math.min(1,scrollY/h).toFixed(4));
+ pars.forEach(e=>{const r=e.parentElement.getBoundingClientRect();if(r.bottom<-300||r.top>h+300)return;const c=(r.top+r.height/2-h/2)/h;e.style.transform=e.dataset.parx?`translate3d(${(c*+e.dataset.parx*innerWidth*.35).toFixed(1)}px,0,0)`:`translate3d(0,${(c*+e.dataset.par*h).toFixed(1)}px,0)`});
+ if(Math.abs(ptr.x-ptr.sx)+Math.abs(ptr.y-ptr.sy)>.002)pgo()};
+const pgo=()=>{if(!pr)pr=requestAnimationFrame(ptick)};
+addEventListener('pointermove',e=>{ptr.x=e.clientX/innerWidth*2-1;ptr.y=e.clientY/innerHeight*2-1;pgo()},{passive:true});
+addEventListener('scroll',pgo,{passive:true});addEventListener('as-motion',pgo);pgo();
+if(fine){let last=null;
+ const reset=el=>{if(!el)return;el.classList.remove('on');el.style.removeProperty('--rx');el.style.removeProperty('--ry')};
+ document.addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest('.tilt');if(el!==last){reset(last);last=el}if(!el||still)return;
+  const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height,k=el.classList.contains('item')?.45:1;
+  el.classList.add('on');el.style.setProperty('--rx',((.5-py)*8*k).toFixed(2)+'deg');el.style.setProperty('--ry',((px-.5)*10*k).toFixed(2)+'deg');
+  el.style.setProperty('--gx',(px*100).toFixed(1)+'%');el.style.setProperty('--gy',(py*100).toFixed(1)+'%')},{passive:true});
+ document.addEventListener('pointerleave',()=>{reset(last);last=null});
+ if(ring){let rx=-100,ry=-100,cx=-100,cy=-100,rr=0;
+  const rl=()=>{rr=0;rx+=(cx-rx)*.2;ry+=(cy-ry)*.2;ring.style.transform=`translate3d(${rx.toFixed(1)}px,${ry.toFixed(1)}px,0)`;if(Math.abs(cx-rx)+Math.abs(cy-ry)>.3)rr=requestAnimationFrame(rl)};
+  addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;ring.classList.add('show');ring.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,[role=button],summary,input,label')));if(!rr)rr=requestAnimationFrame(rl)},{passive:true});
+  document.addEventListener('pointerleave',()=>ring.classList.remove('show'));
+  addEventListener('pointerdown',()=>{ring.classList.remove('tap');void ring.offsetWidth;ring.classList.add('tap')})}}
+
+/* ---------- particle engine v3 · antigravity field ---------- */
 try{
  if(!window.THREE)throw 0;
- const mobile=innerWidth<820,cores=navigator.hardwareConcurrency||4,N=mobile?5200:cores<=4?8000:(innerWidth>2200&&cores>=8?16000:12000);
- const canvas=document.getElementById('gl'),ren=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false});ren.setPixelRatio(Math.min(devicePixelRatio,mobile?1.4:1.75));
+ const mobile=innerWidth<820,cores=navigator.hardwareConcurrency||4,N=mobile?5200:cores<=4?8000:(innerWidth>2200&&cores>=8?16000:12000),ND=mobile?700:cores<=4?1400:2400;
+ const canvas=document.getElementById('gl'),ren=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:'high-performance'});
  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=11;
- const geo=new THREE.BufferGeometry(),pos=new Float32Array(N*3),col=new Float32Array(N*3);geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
- const dc=document.createElement('canvas');dc.width=dc.height=32;const g=dc.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,32,32);
- const mat=new THREE.PointsMaterial({size:mobile?.085:.072,map:new THREE.CanvasTexture(dc),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+ const R=Math.random,U=()=>({value:0});
+ const uni={uTime:U(),uScale:U(),uSize:{value:mobile?.15:.135},uOp:{value:1},uC1:{value:new THREE.Color()},uC2:{value:new THREE.Color()},uC3:{value:new THREE.Color('#FFF6E4')}};
+ const geo=new THREE.BufferGeometry(),pos=new Float32Array(N*3),seed=new Float32Array(N),asz=new Float32Array(N);
+ for(let i=0;i<N;i++){seed[i]=R();asz[i]=seed[i]>.986?2.4+R()*1.2:.65+R()*.7}
+ geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('aSeed',new THREE.BufferAttribute(seed,1));geo.setAttribute('aSize',new THREE.BufferAttribute(asz,1));
+ const mat=new THREE.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:`uniform float uTime,uScale,uSize;attribute float aSeed,aSize;varying float vA,vT;varying vec3 vP;
+  void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;
+   float tw=.6+.4*sin(uTime*(1.1+aSeed*2.3)+aSeed*40.);
+   gl_PointSize=max(1.,uSize*aSize*(.8+.35*tw)*uScale/-mv.z);
+   vA=tw*smoothstep(28.,7.,-mv.z);vP=position;vT=aSeed;}`,
+  fragmentShader:`uniform vec3 uC1,uC2,uC3;uniform float uOp;varying float vA,vT;varying vec3 vP;
+  void main(){vec2 c=gl_PointCoord-.5;float d=dot(c,c);if(d>.25)discard;
+   float core=exp(-d*70.),halo=exp(-d*13.)*.5;
+   float g=clamp(.5+vP.y*.17+vP.x*.07,0.,1.);vec3 col=mix(uC2,uC1,g);col=mix(col,uC3,step(.986,vT)*.85);
+   float a=(core+halo)*vA*uOp;gl_FragColor=vec4(col*(1.+core*.8)*a,a);}`});
  const pts=new THREE.Points(geo,mat);scene.add(pts);
- const R=Math.random;
+ // deep-space dust: three parallax depths, endlessly rising (zero-g)
+ const dg=new THREE.BufferGeometry(),dp=new Float32Array(ND*3),dsd=new Float32Array(ND),dsz=new Float32Array(ND);
+ for(let i=0;i<ND;i++){dp[i*3]=(R()*2-1)*16;dp[i*3+1]=(R()*2-1)*10;dp[i*3+2]=-1.5-R()*11;dsd[i]=R();dsz[i]=.5+R()*1.3}
+ dg.setAttribute('position',new THREE.BufferAttribute(dp,3));dg.setAttribute('aSeed',new THREE.BufferAttribute(dsd,1));dg.setAttribute('aSize',new THREE.BufferAttribute(dsz,1));
+ const duni={uTime:uni.uTime,uScale:uni.uScale,uScroll:U(),uM:{value:new THREE.Vector2()},uC:{value:new THREE.Color('#CFC6FF')},uOp:{value:1}};
+ const dmat=new THREE.ShaderMaterial({uniforms:duni,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:`uniform float uTime,uScale,uScroll;uniform vec2 uM;attribute float aSeed,aSize;varying float vA;
+  void main(){vec3 p=position;float dep=clamp((-p.z-1.5)/11.,0.,1.),sp=mix(1.,.3,dep);
+   p.y=mod(p.y+uTime*.1*sp+uScroll*sp*2.2+10.,20.)-10.;
+   p.x+=sin(uTime*.25+aSeed*31.)*.3+uM.x*sp*1.1;p.y+=uM.y*sp*.7;
+   vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
+   gl_PointSize=max(1.,.055*aSize*uScale/-mv.z);vA=(.55+.45*sin(uTime*.9+aSeed*50.))*mix(.75,.25,dep);}`,
+  fragmentShader:`uniform vec3 uC;uniform float uOp;varying float vA;void main(){vec2 c=gl_PointCoord-.5;float d=dot(c,c);if(d>.25)discard;float a=exp(-d*15.)*vA*uOp;gl_FragColor=vec4(uC*a,a);}`});
+ const dust=new THREE.Points(dg,dmat);dust.frustumCulled=false;scene.add(dust);
  // sampling helpers
  const triArea=(a,b,c)=>{const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];const x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;return Math.sqrt(x*x+y*y+z*z)/2};
  const sampleTris=(tris,n,out,off)=>{const A=tris.map(t=>triArea(...t)),S=A.reduce((a,b)=>a+b,0),cum=[];let s=0;A.forEach(a=>{s+=a;cum.push(s/S)});
   for(let i=0;i<n;i++){const r=R();let k=0;while(cum[k]<r)k++;const[a,b,c]=tris[k];let u=R(),v=R();if(u+v>1){u=1-u;v=1-v}const j=(off+i)*3;out[j]=a[0]+(b[0]-a[0])*u+(c[0]-a[0])*v;out[j+1]=a[1]+(b[1]-a[1])*u+(c[1]-a[1])*v;out[j+2]=a[2]+(b[2]-a[2])*u+(c[2]-a[2])*v}};
  const quad=(p,q,r,s)=>[[p,q,r],[p,r,s]];
  const S=[0,1,2,3,4].map(()=>new Float32Array(N*3));
- // 0 neural sphere
- for(let i=0;i<N;i++){const j=i*3,y=1-2*R(),rr=Math.sqrt(1-y*y),a=R()*6.283,x=Math.cos(a)*rr,z=Math.sin(a)*rr;const n=1+.16*Math.sin(x*6+y*4)*Math.cos(z*5-y*3)+.06*Math.sin(a*9);const k=i%7===0?.55+R()*.4:1;S[0][j]=x*2.9*n*k;S[0][j+1]=y*2.9*n*k;S[0][j+2]=z*2.9*n*k}
+ // 0 neural sphere + orbit ring
+ {const nr=Math.floor(N*.12);for(let i=0;i<N;i++){const j=i*3;if(i<nr){const a=R()*6.283,r=3.9+(R()-.5)*.35;const x=Math.cos(a)*r,z=Math.sin(a)*r;S[0][j]=x;S[0][j+1]=z*.28+(R()-.5)*.08;S[0][j+2]=z*.96;continue}
+  const y=1-2*R(),rr=Math.sqrt(1-y*y),a=R()*6.283,x=Math.cos(a)*rr,z=Math.sin(a)*rr;const n=1+.16*Math.sin(x*6+y*4)*Math.cos(z*5-y*3)+.06*Math.sin(a*9);const k=i%7===0?.55+R()*.4:1;S[0][j]=x*2.9*n*k;S[0][j+1]=y*2.9*n*k;S[0][j+2]=z*2.9*n*k}}
  // 1 laptop
- {const t=[],W=2.6,D=1.8,H=1.75,tilt=-.32;  t.push(...quad([-W,-1.2,-D],[W,-1.2,-D],[W,-1.2,D],[-W,-1.2,D]));
+ {const t=[],W=2.6,D=1.8,H=1.75;t.push(...quad([-W,-1.2,-D],[W,-1.2,-D],[W,-1.2,D],[-W,-1.2,D]));
   t.push(...quad([-W,-1.2,D],[W,-1.2,D],[W,-1.05,D],[-W,-1.05,D]));
   const s=(x,y)=>[x,-1.2+y*Math.cos(.3),-D-y*Math.sin(.3)*-.6];
   t.push(...quad(s(-W,0),s(W,0),s(W,H*2),s(-W,H*2)));
   const n1=Math.floor(N*.55),n2=N-n1;sampleTris(t,n1,S[1],0);
   for(let i=0;i<n2;i++){const j=(n1+i)*3,ex=R()<.5;const x=(R()*2-1)*W,y=R()*H*2;const e=ex?(R()<.5?-W:W):x;const yy=ex?y:(R()<.5?0:H*2);const p=s(e,yy);S[1][j]=p[0];S[1][j+1]=p[1];S[1][j+2]=p[2]+.01}}
- // 2 four-point star (Northstar)
+ // 2 four-point star
  {const pts2=[];for(let k=0;k<=160;k++){const a=k/160*6.283,r=1.0+2.0*Math.pow(Math.abs(Math.cos(2*a)),6);pts2.push([Math.cos(a)*r*.98,Math.sin(a)*r*.98])}
   const tris=[];for(let k=0;k<160;k++){const p=pts2[k],q=pts2[k+1];tris.push([[0,0,.25],[p[0],p[1],0],[q[0],q[1],0]],[[0,0,-.25],[p[0],p[1],0],[q[0],q[1],0]])}
   const n1=Math.floor(N*.7);sampleTris(tris,n1,S[2],0);for(let i=n1;i<N;i++){const j=i*3,a=R()*6.283,r=1.0+2.0*Math.pow(Math.abs(Math.cos(2*a)),6);S[2][j]=Math.cos(a)*r;S[2][j+1]=Math.sin(a)*r;S[2][j+2]=(R()-.5)*.04}}
@@ -522,33 +672,151 @@ try{
   const edge=[];for(let k=0;k<outline.length;k++){const p=outline[k],q=outline[(k+1)%outline.length];edge.push([p,q])}
   const n2=Math.floor(N*.25);for(let i=0;i<n2;i++){const e=edge[i%edge.length],t=R(),j=(n1+i)*3;S[3][j]=e[0][0]+(e[1][0]-e[0][0])*t;S[3][j+1]=e[0][1]+(e[1][1]-e[0][1])*t;S[3][j+2]=.3}
   const ck=[[-1,.1],[-.25,-.75],[1.2,1]];for(let i=n1+n2;i<N;i++){const j=i*3,seg=R()<.4?0:1,t=R(),a=ck[seg],b=ck[seg+1];S[3][j]=a[0]+(b[0]-a[0])*t+(R()-.5)*.12;S[3][j+1]=a[1]+(b[1]-a[1])*t+(R()-.5)*.12;S[3][j+2]=.5}}
- // 4 paper plane
- {const n=[3.2,0,0],tl=[-2.4,.2,-2.2],tr=[-2.4,.2,2.2],k=[-2.2,-.9,0],m=[-2.4,.25,0];
-  sampleTris([[n,tl,m],[n,tr,m],[n,m,k]],N,S[4],0)}
- const ph=new Float32Array(N),br=new Float32Array(N);for(let i=0;i<N;i++){ph[i]=R()*6.283;br[i]=.35+R()*.65}
- const PAL=['#E9B45E','#8EC9F2','#F2A6B9','#C8E86B','#E9B45E'].map(c=>new THREE.Color(c)),GOLD=new THREE.Color('#E9B45E');
- const off=new Float32Array(N*2),mouse={x:9e9,y:9e9,vx:0,vy:0};
- addEventListener('pointermove',e=>{const nx=e.clientX/innerWidth*2-1,ny=-(e.clientY/innerHeight)*2+1;const v=new THREE.Vector3(nx,ny,.5).unproject(cam).sub(cam.position).normalize();const d=-cam.position.z/v.z;const wx=cam.position.x+v.x*d-pts.position.x,wy=cam.position.y+v.y*d-pts.position.y;mouse.vx=mouse.x>1e8?0:wx-mouse.x;mouse.vy=mouse.y>1e8?0:wy-mouse.y;mouse.x=wx;mouse.y=wy;kick()},{passive:true});
- const size=()=>{const w=innerWidth,h=innerHeight;ren.setPixelRatio(Math.min(devicePixelRatio,mobile?1.4:1.75,Math.sqrt(8.3e6/(w*h))));ren.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<820?16:11;cam.updateProjectionMatrix()};
+ // 4 paper plane + contrail
+ {const n=[3.2,0,0],tl=[-2.4,.2,-2.2],tr=[-2.4,.2,2.2],k=[-2.2,-.9,0],m=[-2.4,.25,0],nt=Math.floor(N*.14);
+  sampleTris([[n,tl,m],[n,tr,m],[n,m,k]],N-nt,S[4],0);
+  for(let i=N-nt;i<N;i++){const j=i*3,u=R(),sp=u*u;S[4][j]=-2.6-u*6.5;S[4][j+1]=-.1-u*2.4+Math.sin(u*9)*.25+(R()-.5)*(.1+sp*.6);S[4][j+2]=(R()-.5)*(.15+sp*.9)}}
+ const ph=new Float32Array(N);for(let i=0;i<N;i++)ph[i]=R()*6.283;
+ const PAL=['#E9B45E','#8EC9F2','#F2A6B9','#C8E86B','#E9B45E'].map(c=>new THREE.Color(c)),PAL2=['#9C7CFF','#6A8CFF','#B07CFF','#4FD1B5','#FF8A5B'].map(c=>new THREE.Color(c)),GOLD=new THREE.Color('#E9B45E');
+ const ox=new Float32Array(N*3),vv=new Float32Array(N*3),mouse={x:9e9,y:9e9,vx:0,vy:0,on:0},waves=[];
+ const toWorld=(cx,cy)=>{const nx=cx/innerWidth*2-1,ny=-(cy/innerHeight)*2+1;const v=new THREE.Vector3(nx,ny,.5).unproject(cam).sub(cam.position).normalize();const d=(pts.position.z-cam.position.z)/v.z;const s=pts.scale.x||1;return[(cam.position.x+v.x*d-pts.position.x)/s,(cam.position.y+v.y*d-pts.position.y)/s]};
+ addEventListener('pointermove',e=>{const[wx,wy]=toWorld(e.clientX,e.clientY);mouse.vx=mouse.x>1e8?0:wx-mouse.x;mouse.vy=mouse.y>1e8?0:wy-mouse.y;mouse.x=wx;mouse.y=wy;mouse.on=1;kick()},{passive:true});
+ document.addEventListener('pointerleave',()=>{mouse.x=mouse.y=9e9});
+ addEventListener('pointerdown',e=>{if(still||e.target.closest('dialog,input,textarea,select'))return;const[wx,wy]=toWorld(e.clientX,e.clientY);waves.push({x:wx,y:wy,t:performance.now()});if(waves.length>3)waves.shift();kick()},{passive:true});
+ let en=0,lastY=scrollY;addEventListener('scroll',()=>{en=Math.min(1,en+Math.abs(scrollY-lastY)/innerHeight*1.4);lastY=scrollY},{passive:true});
+ const v2=new THREE.Vector2();
+ const size=()=>{const w=innerWidth,h=innerHeight;ren.setPixelRatio(Math.min(devicePixelRatio,mobile?1.4:1.75,Math.sqrt(8.3e6/(w*h))));ren.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<820?16:11;cam.updateProjectionMatrix();ren.getDrawingBufferSize(v2);uni.uScale.value=v2.y*.5};
  const ro=new ResizeObserver(()=>{size();kick()});ro.observe(document.body);size();
- let sm=0,raf=0;const t0=performance.now(),cur=new THREE.Color();
+ let sm=0,raf=0;const t0=performance.now(),cur=new THREE.Color(),cur2=new THREE.Color();
  const frame=now=>{raf=0;const t=(now-t0)/1000;sm+=(prog-sm)*(still?1:.07);
   const a=Math.min(4,Math.floor(sm)),b=Math.min(4,a+1),f0=sm-a,f=f0*f0*(3-2*f0);
-  cur.copy(PAL[a]).lerp(PAL[b],f).lerp(GOLD,.4).multiplyScalar(1.25);
-  const scatter=Math.sin(f0*Math.PI)*.9*(still?0:1);
-  for(let i=0;i<N;i++){const j=i*3,k=i*2;let x=S[a][j]+(S[b][j]-S[a][j])*f,y=S[a][j+1]+(S[b][j+1]-S[a][j+1])*f,z=S[a][j+2]+(S[b][j+2]-S[a][j+2])*f;
-   if(!still){const s=Math.sin(t*.9+ph[i]);x+=Math.cos(ph[i]*3)*scatter*.5+s*.02;y+=Math.sin(ph[i]*5)*scatter*.5+Math.cos(t*.7+ph[i])*.02;z+=Math.sin(ph[i]*2)*scatter*.5;
-    const dx=x+off[k]-mouse.x,dy=y+off[k+1]-mouse.y,d2=dx*dx+dy*dy;if(d2<1.8){const d=Math.sqrt(d2)+.001,q=(1-d/1.34)*.12;off[k]+=dx/d*q+mouse.vx*.15;off[k+1]+=dy/d*q+mouse.vy*.15}}
-   off[k]*=.93;off[k+1]*=.93;pos[j]=x+off[k];pos[j+1]=y+off[k+1];pos[j+2]=z;const l=br[i]*(pref.hc?.45:1);col[j]=cur.r*l;col[j+1]=cur.g*l;col[j+2]=cur.b*l}
-  mouse.vx*=.8;mouse.vy*=.8;geo.attributes.position.needsUpdate=geo.attributes.color.needsUpdate=true;
+  cur.copy(PAL[a]).lerp(PAL[b],f).lerp(GOLD,.35).multiplyScalar(1.15);cur2.copy(PAL2[a]).lerp(PAL2[b],f);
+  uni.uC1.value.copy(cur);uni.uC2.value.copy(cur2);uni.uTime.value=still?0:t;
+  const scatter=Math.sin(f0*Math.PI)*.9*(still?0:1),amp=.045+en*.3,ex=1+en*.07;en*=.94;
+  const live=[];for(const w of waves){const age=(now-w.t)/1000;if(age<1.4)live.push([w.x,w.y,age*5.2,1-age/1.4])}
+  while(waves.length&&(now-waves[0].t)>1400)waves.shift();
+  const mR=1.7,mx=mouse.x,my=mouse.y,mvx=mouse.vx,mvy=mouse.vy;
+  for(let i=0;i<N;i++){const j=i*3;let x=S[a][j]+(S[b][j]-S[a][j])*f,y=S[a][j+1]+(S[b][j+1]-S[a][j+1])*f,z=S[a][j+2]+(S[b][j+2]-S[a][j+2])*f;
+   if(!still){const p=ph[i];x=x*ex+Math.cos(p*3)*scatter*.5+Math.sin(y*1.1+t*.45+p*.3)*amp;y=y*ex+Math.sin(p*5)*scatter*.5+Math.cos(x*.9-t*.38+p*.2)*amp;z=z*ex+Math.sin(p*2)*scatter*.5+Math.sin((x+y)*.7+t*.3+p)*amp;
+    const px=x+ox[j],py=y+ox[j+1],dx=px-mx,dy=py-my,d2=dx*dx+dy*dy;
+    if(d2<mR*mR){const d=Math.sqrt(d2)+.001,q=1-d/mR,q2=q*q;vv[j]+=(-dy/d)*q2*.022+dx/d*q2*.018+mvx*q*.05;vv[j+1]+=(dx/d)*q2*.022+dy/d*q2*.018+mvy*q*.05;vv[j+2]+=q2*.03}
+    for(let w=0;w<live.length;w++){const L=live[w],wx=px-L[0],wy=py-L[1],wd=Math.sqrt(wx*wx+wy*wy)+.001,band=Math.abs(wd-L[2]);if(band<.55){const k=(1-band/.55)*L[3]*.09;vv[j]+=wx/wd*k;vv[j+1]+=wy/wd*k;vv[j+2]+=k*.8*(ph[i]>3.14?1:-1)}}
+    for(let c=0;c<3;c++){vv[j+c]=(vv[j+c]-ox[j+c]*.032)*.9;ox[j+c]+=vv[j+c]}}
+   else{ox[j]=ox[j+1]=ox[j+2]=0}
+   pos[j]=x+ox[j];pos[j+1]=y+ox[j+1];pos[j+2]=z+ox[j+2]}
+  mouse.vx*=.8;mouse.vy*=.8;geo.attributes.position.needsUpdate=true;
   const m=innerWidth<820,L=[[3.4,0,1.18,-.35,.12],[3.6,.4,1.0,-.45,.32],[4.3,1.0,.9,-.25,.05],[3.8,.5,1.0,-.3,.08],[3.9,2.1,.85,-.55,.25]],la=L[a],lb=L[b],mix=k=>la[k]+(lb[k]-la[k])*f;
-  const asp=Math.min(1.6,Math.max(.9,(innerWidth/innerHeight)/1.6));pts.position.x=m?0:mix(0)*asp;pts.position.y=m?1.4:mix(1);pts.scale.setScalar(m?.95:mix(2));mat.opacity=m?.5:1;
-  pts.rotation.y=still?mix(3):mix(3)+Math.sin(t*.25)*.28;pts.rotation.x=still?mix(4):mix(4)+Math.sin(t*.2)*.06;
+  const asp=Math.min(1.6,Math.max(.9,(innerWidth/innerHeight)/1.6));pts.position.x=m?0:mix(0)*asp;pts.position.y=m?1.4:mix(1);pts.scale.setScalar(m?.95:mix(2));
+  uni.uOp.value=(m?.55:1)*(pref.hc?.45:1);duni.uOp.value=pref.hc?.3:1;
+  pts.rotation.y=still?mix(3):mix(3)+Math.sin(t*.25)*.28+ptr.sx*.18;pts.rotation.x=still?mix(4):mix(4)+Math.sin(t*.2)*.06+ptr.sy*.1;
+  duni.uScroll.value=scrollY/innerHeight;duni.uM.value.set(still?0:-ptr.sx*.6,still?0:ptr.sy*.4);
+  const tx=still?0:ptr.sx*.45,ty=still?0:-ptr.sy*.3;cam.position.x+=(tx-cam.position.x)*.05;cam.position.y+=(ty-cam.position.y)*.05;cam.lookAt(0,0,0);
   ren.render(scene,cam);
   if(!still&&!document.hidden)raf=requestAnimationFrame(frame)};
  kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
  document.addEventListener('visibilitychange',kick);
 }catch(err){document.getElementById('gl').style.display='none'}
+/* ---------- v4 · Top-2 3D showcase ---------- */
+(()=>{const st=document.getElementById('stage');if(!st)return;const $=s=>st.querySelector(s);
+const F=[{id:'agent-command',no:'01 / 02 · Top pick',big:'Agent Command',bg:'#E9B45E',bg2:'#FBE3B4',fi:'#141018',why:'Why #1: agents that move money or data are where AI teams spend most on design — and where trust decides adoption.',chips:['Human-in-the-loop','Undo window','Audit trail','Live prototype']},
+ {id:'trace-lens',no:'02 / 02 · Top pick',big:'Trace Lens',bg:'#6A55E8',bg2:'#A99BFF',fi:'#FFFFFF',why:'Why #2: every team shipping agents has to debug them. Few designers can make traces, evals and cost readable.',chips:['Agent observability','Evals from failures','Cost UI','Keyboard trace tree']}];
+F.forEach(f=>f.i=P.findIndex(x=>x.id===f.id));
+let cur=0,timer=0,hover=false;const DUR=7000;
+const dots=[...st.querySelectorAll('.fdots button')];
+const paint=k=>{const f=F[k],x=P[f.i];st.style.setProperty('--bg',f.bg);st.style.setProperty('--bg2',f.bg2);st.style.setProperty('--fi',f.fi);
+ $('.fbig').innerHTML=f.big;$('.fno').textContent=f.no;$('.ftitle').textContent=x.t;$('.fline').textContent=x.o;$('.fwhy').textContent=f.why;$('.fchips').innerHTML=f.chips.map(c=>`<li>${esc(c)}</li>`).join('');
+ dots.forEach((d,i)=>d.setAttribute('aria-current',i===k));st.classList.remove('swap');void st.offsetWidth;st.classList.add('swap')};
+const plan=()=>{clearTimeout(timer);const p=still||hover;st.classList.toggle('paused',p);if(!p)timer=setTimeout(()=>show(cur+1),DUR)};
+let show=k=>{cur=(k+F.length)%F.length;paint(cur);plan()};
+$('[data-fn]').onclick=()=>show(cur+1);$('[data-fp]').onclick=()=>show(cur-1);dots.forEach((d,i)=>d.onclick=()=>show(i));
+$('[data-fopen]').onclick=()=>openStudy(F[cur].i);
+st.addEventListener('pointerenter',()=>{hover=true;plan()});st.addEventListener('pointerleave',()=>{hover=false;plan()});
+st.addEventListener('focusin',()=>{hover=true;plan()});st.addEventListener('focusout',()=>{hover=false;plan()});
+st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){show(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){show(cur-1);e.preventDefault()}});
+paint(0);
+/* spatial view: tilt the card like a floating window; phone gyro looks around */
+const xb=$('#xr');let spatial=false,gyro=null;
+const onOri=e=>{if(e.beta==null)return;st.style.setProperty('--sx',Math.max(-14,Math.min(14,(e.beta-45)*.35)).toFixed(1)+'deg');st.style.setProperty('--sy',Math.max(-18,Math.min(18,e.gamma*.5)).toFixed(1)+'deg');gyro={b:e.beta-45,g:e.gamma}};
+const toggleSpatial=async()=>{spatial=!spatial;xb.setAttribute('aria-pressed',spatial);st.classList.toggle('spatial',spatial&&!still);
+ if(spatial&&window.DeviceOrientationEvent){try{if(DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}addEventListener('deviceorientation',onOri)}else{removeEventListener('deviceorientation',onOri);gyro=null;st.style.removeProperty('--sx');st.style.removeProperty('--sy')}};
+let xrMode=null;xb.onclick=toggleSpatial;
+/* ---- 3D scene ---- */
+try{if(!window.THREE)throw 0;
+ const cv=document.getElementById('fx'),ren=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+ ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;ren.xr.enabled=true;
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.05,100);cam.position.set(0,0,10);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x3a2f55,.95));const dl=new THREE.DirectionalLight(0xffffff,1.25);dl.position.set(3,5,6);scene.add(dl);const rim=new THREE.PointLight(0xffe7c2,.8,30);rim.position.set(-5,-2,4);scene.add(rim);
+ const root3=new THREE.Group();scene.add(root3);
+ const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.36,metalness:.04},o||{}));
+ const rr=(w,h,r)=>{const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s};
+ const slab=(w,h,r,d,m)=>{const g=new THREE.ExtrudeGeometry(rr(w,h,r),{depth:d,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:4,curveSegments:14});g.center();return new THREE.Mesh(g,m)};
+ const at=(m,x,y,z,rx,ry,rz)=>{m.position.set(x,y,z);if(rx!=null)m.rotation.set(rx,ry||0,rz||0);return m};
+ const floats=[];const fl=(m,g)=>{m.userData.b=m.position.clone();m.userData.p=Math.random()*6.28;m.userData.s=.6+Math.random()*.8;floats.push(m);g.add(m);return m};
+ const shadowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(0,0,0,.55)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+ const shadow=g=>{const s=new THREE.Mesh(new THREE.PlaneGeometry(5,1.4),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,opacity:.5}));s.rotation.x=-Math.PI/2;s.position.set(0,-2.25,0);g.add(s);return s};
+ // A · Agent Command: spatial approval cards
+ const A=new THREE.Group(),Ai=new THREE.Group();A.add(Ai);
+ Ai.add(at(slab(3.4,2.3,.34,.12,M('#FFF2DC')),.42,.42,-.55,0,0,.05));
+ Ai.add(at(slab(3.4,2.3,.34,.16,M('#FFFFFF')),0,0,0));
+ [.62,.3,-.02].forEach((y,i)=>Ai.add(at(slab(i?1.6:2.0,.15,.07,.03,M(i?'#EFE5D6':'#E4D3BA')),.15-(i?.2:0),y,.14)));
+ Ai.add(at(new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.07,40),M('#F2A6B9')),-1.2,.6,.14,Math.PI/2));
+ const pill=at(slab(1.55,.52,.26,.16,M('#C8E86B')),.62,-.66,.2);Ai.add(pill);
+ const ck=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-.24,0,0),new THREE.Vector3(-.08,-.13,0),new THREE.Vector3(.24,.15,0)],false,'catmullrom',0),24,.045,10),M('#1B2A12'));ck.position.set(.62,-.66,.33);Ai.add(ck);
+ Ai.add(at(new THREE.Mesh(new THREE.TorusGeometry(.26,.08,20,48),M('#F2A6B9')),-1.08,-.66,.22));
+ fl(at(new THREE.Mesh(new THREE.SphereGeometry(.3,40,28),M('#F2A6B9')),2.05,1.35,.4),A);
+ fl(at(new THREE.Mesh(new THREE.SphereGeometry(.17,32,20),M('#FFFFFF')),-2.15,1.25,-.2),A);
+ const cap=at(new THREE.Mesh(new THREE.SphereGeometry(.26,32,20),M('#8EC9F2')),2.2,-1.15,.35,0,0,.6);cap.scale.set(1,2.1,1);fl(cap,A);
+ fl(at(slab(.42,.42,.12,.3,M('#FFD58A')),-2.1,-1.25,.5,.5,.4,.2),A);
+ Ai.rotation.set(.16,-.38,0);A.userData.sh=shadow(A);
+ // B · Trace Lens: lens + trace graph with the failing step glowing
+ const B=new THREE.Group(),Bi=new THREE.Group();B.add(Bi);
+ Bi.add(new THREE.Mesh(new THREE.TorusGeometry(1.55,.24,32,96),M('#F4F1FF',{metalness:.3,roughness:.22})));
+ Bi.add(at(new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,.04,64),new THREE.MeshPhysicalMaterial({color:'#D9D3FF',transparent:true,opacity:.3,roughness:.05,clearcoat:1,depthWrite:false})),0,0,-.02,Math.PI/2));
+ Bi.add(at(new THREE.Mesh(new THREE.CylinderGeometry(.17,.2,1.7,32),M('#FFFFFF')),1.72,-1.72,0,0,0,Math.PI/4));
+ const NP=[[-.95,.5],[-.35,.85],[.3,.45],[.85,.78],[-.55,-.25],[.35,-.45],[.95,-.05]],ED=[[0,1],[1,2],[2,3],[0,4],[4,5],[5,6],[2,5]],nodes=[];
+ ED.forEach(([a,b])=>{const p=new THREE.Vector3(NP[a][0],NP[a][1],.12),q=new THREE.Vector3(NP[b][0],NP[b][1],.12);Bi.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(p,q),4,.028,8),M('#FFFFFF',{transparent:true,opacity:.85})))});
+ NP.forEach((p,i)=>{const bad=i===5,m=new THREE.Mesh(new THREE.SphereGeometry(bad?.17:.12,32,20),M(bad?'#FF3B5C':'#FFFFFF',bad?{emissive:new THREE.Color('#FF1F4B'),emissiveIntensity:.9}:{}));m.position.set(p[0],p[1],.12);nodes.push(m);Bi.add(m)});
+ fl(at(slab(.38,.38,.1,.28,M('#C8E86B')),2.25,1.3,.3,.4,.5,0),B);
+ fl(at(new THREE.Mesh(new THREE.SphereGeometry(.26,40,28),M('#FFFFFF')),-2.2,1.15,.2),B);
+ fl(at(slab(.3,.3,.08,.22,M('#F2A6B9')),-2.05,-1.35,.5,.3,.2,.5),B);
+ fl(at(new THREE.Mesh(new THREE.TorusGeometry(.22,.07,16,40),M('#8EC9F2')),2.0,-1.3,.4,.8,.3,0),B);
+ Bi.rotation.set(.1,.42,0);B.userData.sh=shadow(B);
+ const G=[A,B];G.forEach((g,i)=>{g.userData.e=i===0?1:0;g.visible=i===0;root3.add(g)});
+ let spin=0,spinV=0,drag=null;
+ cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,id:e.pointerId};cv.setPointerCapture(e.pointerId);hover=true;plan()});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.x=e.clientX;spinV=dx*.012;spin+=spinV;go()});
+ const up=()=>{drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ let w=1,h=1,wide=true,mobY=0;
+ const size=()=>{const r=st.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);wide=w>900;ren.setPixelRatio(Math.min(devicePixelRatio,2,Math.sqrt(4e6/(w*h))));ren.setSize(w,h,false);cam.aspect=w/h;const T=Math.tan(16*Math.PI/180);cam.position.z=wide?10:Math.max(10,7.4/(2*T*cam.aspect));cam.updateProjectionMatrix();const rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;mobY=(1-2*(11*rem)/h)*T*cam.position.z};
+ new ResizeObserver(()=>{size();go()}).observe(st);size();
+ const prevShow=show;show=k=>{const old=cur;prevShow(k);if(old!==cur){G[old].userData.dir=(k>old?-1:1);G[cur].userData.dir=(k>old?1:-1)}go()};
+ let vis=false,raf=0,inXR=false,t0=performance.now();
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)go()},{rootMargin:'100px'}).observe(st);
+ const frame=now=>{raf=0;const t=(now-t0)/1000,mo=!still;
+  const r=st.getBoundingClientRect(),fp=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));st.style.setProperty('--fp',fp.toFixed(3));
+  let moving=false;
+  G.forEach((g,i)=>{const tg=i===cur?1:0,e=g.userData.e;const ne=mo?e+(tg-e)*.085:tg;g.userData.e=Math.abs(ne-tg)<.002?tg:ne;if(g.userData.e!==tg)moving=true;
+   const k=g.userData.e,ez=k*k*(3-2*k),d=g.userData.dir||1;g.visible=k>.003;
+   g.scale.setScalar(Math.max(.001,ez));g.position.x=(1-ez)*d*2.5;g.position.y=(1-ez)*-1.2;g.rotation.z=(1-ez)*d*-.6;g.rotation.y=(1-ez)*d*1.4});
+  floats.forEach(m=>{const u=m.userData;m.position.y=u.b.y+(mo?Math.sin(t*u.s+u.p)*.13:0);m.rotation.y+=mo?.006*u.s:0});
+  nodes[5].material.emissiveIntensity=mo?.7+.4*Math.sin(t*3):.9;
+  if(!drag){spin+=spinV;spinV*=.94;spin*=mo?.985:1}
+  const gx=gyro?gyro.g/40:ptr.sx,gy=gyro?gyro.b/40:ptr.sy;
+  if(!inXR){root3.position.set(wide?1.55:0,wide?(mo?-fp*.9:0):mobY,0);root3.rotation.y=spin+(mo?gx*.35+Math.sin(t*.35)*.08:0);root3.rotation.x=mo?gy*.18:0;
+   cam.position.x+=((mo?gx*.6:0)-cam.position.x)*.06;cam.position.y+=((mo?-gy*.4:0)-cam.position.y)*.06;cam.lookAt(root3.position.x*.55,root3.position.y*.55,0)}
+  else{root3.rotation.y=spin+t*.15}
+  ren.render(scene,cam);
+  if(!inXR&&vis&&!document.hidden&&(mo||moving||Math.abs(spinV)>.0005))raf=requestAnimationFrame(frame)};
+ const go=()=>{if(!raf&&!inXR)raf=requestAnimationFrame(frame)};
+ addEventListener('scroll',go,{passive:true});addEventListener('pointermove',go,{passive:true});document.addEventListener('visibilitychange',go);addEventListener('as-a11y',()=>{plan();go()});go();
+ /* real AR / VR where the device supports WebXR (Quest, Android Chrome, Vision Pro) */
+ if(navigator.xr&&window.isSecureContext){Promise.all(['immersive-ar','immersive-vr'].map(m=>navigator.xr.isSessionSupported(m).catch(()=>false))).then(([ar,vr])=>{xrMode=ar?'immersive-ar':vr?'immersive-vr':null;if(xrMode){xb.textContent=ar?'View in AR':'View in VR';xb.removeAttribute('aria-pressed')}})}
+ xb.onclick=async()=>{if(!xrMode)return toggleSpatial();try{const s=await navigator.xr.requestSession(xrMode,{optionalFeatures:['local-floor']});ren.xr.setReferenceSpaceType('local');await ren.xr.setSession(s);inXR=true;cancelAnimationFrame(raf);raf=0;
+  root3.position.set(0,0,-1.6);root3.scale.setScalar(.16);root3.rotation.set(0,0,0);ren.setAnimationLoop(frame);
+  s.addEventListener('end',()=>{inXR=false;ren.setAnimationLoop(null);root3.scale.setScalar(1);size();go()})}catch(e){toggleSpatial()}};
+}catch(err){document.getElementById('fx').style.display='none'}
+})();
+
 apply();readProg();
 }
 </script>
